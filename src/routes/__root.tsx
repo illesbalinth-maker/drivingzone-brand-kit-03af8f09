@@ -16,6 +16,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { I18nProvider } from "@/i18n/context";
 import { siteContentQuery } from "@/lib/cms";
+import { usePreviewBridge } from "@/lib/use-preview-bridge";
+
 
 
 function NotFoundComponent() {
@@ -117,6 +119,8 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const bare = pathname.startsWith("/admin") || pathname.startsWith("/auth");
+  usePreviewBridge(queryClient);
+
 
   return (
     <QueryClientProvider client={queryClient}>

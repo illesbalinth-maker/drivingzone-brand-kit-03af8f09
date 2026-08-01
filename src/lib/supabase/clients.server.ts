@@ -10,15 +10,35 @@ import { supabaseFetch } from "./fetch";
  * from inside a server function handler or a server route handler.
  */
 
-function env(name: string): string | undefined {
-  const value = process.env[name];
-  return value && value.length > 0 ? value : undefined;
+function env(...names: string[]): string | undefined {
+  for (const name of names) {
+    const value = process.env[name];
+    if (value && value.length > 0) return value;
+  }
+  return undefined;
+}
+
+/** Project URL from either the server-side or the build-time variable. */
+export function supabaseUrl(): string | undefined {
+  return env("SUPABASE_URL", "VITE_SUPABASE_URL");
+}
+
+/** Public (anon / publishable) key under any of its accepted names. */
+export function supabasePublicKey(): string | undefined {
+  return env(
+    "SUPABASE_PUBLIC_KEY",
+    "SUPABASE_PUBLISHABLE_KEY",
+    "SUPABASE_ANON_KEY",
+    "VITE_SUPABASE_PUBLIC_KEY",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_ANON_KEY",
+  );
 }
 
 /** Anonymous server client — respects RLS, used for public reads during SSR. */
 export function publicServerClient(): SupabaseClient | null {
-  const url = env("SUPABASE_URL");
-  const key = env("SUPABASE_PUBLISHABLE_KEY");
+  const url = supabaseUrl();
+  const key = supabasePublicKey();
   if (!url || !key) return null;
   return createClient(url, key, {
     auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
@@ -28,7 +48,7 @@ export function publicServerClient(): SupabaseClient | null {
 
 /** Service role client — bypasses RLS. Only for verified privileged writes. */
 export function adminServerClient(): SupabaseClient {
-  const url = env("SUPABASE_URL");
+  const url = supabaseUrl();
   const key = env("SUPABASE_SERVICE_ROLE_KEY");
   if (!url || !key) {
     throw new Error(

@@ -4,6 +4,14 @@ import { createClient } from "@supabase/supabase-js";
 
 import { supabaseFetch } from "./fetch";
 
+function env(...names: string[]): string | undefined {
+  for (const name of names) {
+    const value = process.env[name];
+    if (value && value.length > 0) return value;
+  }
+  return undefined;
+}
+
 /**
  * Verifies the caller's Supabase session and that they are an allowed editor.
  *
@@ -11,8 +19,15 @@ import { supabaseFetch } from "./fetch";
  * (comma separated). No role tables, no client-side trust.
  */
 export const requireAdmin = createMiddleware({ type: "function" }).server(async ({ next }) => {
-  const url = process.env["SUPABASE_URL"];
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
+  const url = env("SUPABASE_URL", "VITE_SUPABASE_URL");
+  const key = env(
+    "SUPABASE_PUBLIC_KEY",
+    "SUPABASE_PUBLISHABLE_KEY",
+    "SUPABASE_ANON_KEY",
+    "VITE_SUPABASE_PUBLIC_KEY",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_ANON_KEY",
+  );
   if (!url || !key) throw new Error("A backend nincs beállítva.");
 
   const request = getRequest();
