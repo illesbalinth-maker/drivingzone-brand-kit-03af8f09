@@ -144,3 +144,12 @@ export interface SiteContent {
 
 /** Keys of SiteContent that hold editable lists. */
 export type ListKey = Exclude<keyof SiteContent, "settings">;
+
+/** Languages the website is published in. */
+export const LOCALES = ["hu", "ro"] as const;
+export type Locale = (typeof LOCALES)[number];
+
+export const LOCALE_LABELS: Record<Locale, string> = { hu: "Magyar", ro: "Română" };
+
+/** One editable website document per language. */
+export type LocalizedContent = Record<Locale, SiteContent>;
