@@ -117,6 +117,8 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const bare = pathname.startsWith("/admin") || pathname.startsWith("/auth");
+  usePreviewBridge(queryClient);
+
 
   return (
     <QueryClientProvider client={queryClient}>
