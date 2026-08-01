@@ -15,10 +15,33 @@ export const Route = createFileRoute("/admin")({
   component: AdminLayout,
 });
 
+function LanguageTabs() {
+  const { locale, setLocale } = useDraft();
+  return (
+    <div className="flex items-center gap-2">
+      <span className="text-sm text-muted-foreground">Szerkesztett nyelv:</span>
+      <div className="inline-flex rounded-xl border border-border p-0.5">
+        {LOCALES.map((l) => (
+          <button
+            key={l}
+            onClick={() => setLocale(l)}
+            className={`rounded-lg px-3 py-1.5 text-sm font-medium ${
+              locale === l ? "bg-brand text-white" : "text-ink hover:bg-muted"
+            }`}
+          >
+            {LOCALE_LABELS[l]}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function SaveBar() {
   const { dirty, saving, message, save, discard } = useDraft();
   return (
     <div className="sticky top-0 z-30 flex flex-wrap items-center gap-3 border-b border-border bg-card/95 px-4 py-3 backdrop-blur lg:px-8">
+      <LanguageTabs />
       <button
         onClick={() => void save()}
         disabled={!dirty || saving}
