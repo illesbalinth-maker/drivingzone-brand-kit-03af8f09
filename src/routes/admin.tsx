@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import { getSupabase, isBackendConfigured } from "@/lib/supabase/client";
 import { ADMIN_PAGES } from "@/lib/admin-pages";
 import { DraftProvider, useDraft } from "@/components/admin/DraftContext";
+import { LOCALES, LOCALE_LABELS } from "@/lib/content-types";
 
 export const Route = createFileRoute("/admin")({
   ssr: false,
