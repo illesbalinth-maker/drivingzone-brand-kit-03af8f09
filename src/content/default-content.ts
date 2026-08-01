@@ -6,7 +6,7 @@ export const defaultContent: SiteContent = {
   "settings": {
     "hero_eyebrow": "Driving Zone",
     "hero_title": "Vezess magabiztosan velünk",
-    "hero_subtitle": "Az elmúlt másfél évtizedben több mint 5000 diákunk szerzett sikeresen jogosítványt az irányításunk alatt. Légy te a következő!",
+    "hero_subtitle": "Az. elmúlt másfél évtizedben több mint 5000 diákunk szerzett sikeresen jogosítványt az irányításunk alatt. Légy te a következő!",
     "hero_cta_primary_text": "Jelentkezés",
     "hero_cta_primary_link": "/jelentkezes",
     "hero_cta_secondary_text": "Szolgáltatások",
