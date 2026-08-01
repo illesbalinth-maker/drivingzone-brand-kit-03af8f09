@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-import { supabaseFetch } from "../fetch";
+import { supabaseFetch } from "./fetch";
 
 /**
  * Server-only Supabase clients.
