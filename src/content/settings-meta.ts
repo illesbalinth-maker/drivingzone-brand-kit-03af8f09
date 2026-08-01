@@ -1,4 +1,4 @@
-export type SettingType = "text" | "textarea";
+export type SettingType = "text" | "textarea" | "image";
 
 export interface SettingMeta {
   key: string;
