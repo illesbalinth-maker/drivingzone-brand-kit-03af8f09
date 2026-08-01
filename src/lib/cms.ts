@@ -1,7 +1,9 @@
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+
+import type { PageMeta, SiteContent } from "./content-types";
 import { getSiteContent } from "./cms.functions";
 
-export type SiteContent = Awaited<ReturnType<typeof getSiteContent>>;
+export type { SiteContent } from "./content-types";
 
 export const siteContentQuery = queryOptions({
   queryKey: ["site-content"],
@@ -24,17 +26,19 @@ export function lines(value: string): string[] {
   return value.split("\n").map((l) => l.trim()).filter(Boolean);
 }
 
-/** Page metadata by slug, safe when the row is missing. */
-export function pageBySlug(content: SiteContent, slug: string) {
-  return (
-    content.pages.find((p) => p.slug === slug) ?? {
-      slug,
-      name: "",
-      eyebrow: "",
-      title: "",
-      intro: "",
-      meta_title: "",
-      meta_description: "",
-    }
-  );
+const EMPTY_PAGE: PageMeta = {
+  id: "",
+  slug: "",
+  name: "",
+  eyebrow: "",
+  title: "",
+  intro: "",
+  meta_title: "",
+  meta_description: "",
+  sort_order: 0,
+};
+
+/** Page metadata by slug, safe when the entry is missing. */
+export function pageBySlug(content: SiteContent, slug: string): PageMeta {
+  return content.pages.find((p) => p.slug === slug) ?? { ...EMPTY_PAGE, slug };
 }

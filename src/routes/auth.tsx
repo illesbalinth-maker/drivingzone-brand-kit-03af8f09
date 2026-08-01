@@ -1,131 +1,93 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import { claimAdmin } from "@/lib/admin.functions";
+
+import { getSupabase, isBackendConfigured } from "@/lib/supabase/client";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Admin bejelentkezés – Driving Zone" },
-      { name: "description", content: "Bejelentkezés a Driving Zone tartalomkezelő felületére." },
+      { title: "Belépés | Driving Zone szerkesztő" },
       { name: "robots", content: "noindex" },
     ],
   }),
   component: AuthPage,
 });
 
-async function isAdminNow(): Promise<boolean> {
-  try {
-    await claimAdmin();
-  } catch {
-    /* not the owner account – ignore */
-  }
-  const { data } = await supabase.rpc("is_admin");
-  return Boolean(data);
-}
-
 function AuthPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [info, setInfo] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    void (async () => {
-      const { data } = await supabase.auth.getUser();
-      if (data.user && (await isAdminNow())) navigate({ to: "/admin", replace: true });
-    })();
+    if (!isBackendConfigured) return;
+    void getSupabase()
+      .auth.getUser()
+      .then(({ data }) => {
+        if (data.user) void navigate({ to: "/admin" });
+      });
   }, [navigate]);
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setLoading(true);
-    setError(null);
-    setInfo(null);
-
-    if (mode === "signup") {
-      const { data, error: signUpError } = await supabase.auth.signUp({
-        email,
-        password,
-        options: { emailRedirectTo: `${window.location.origin}/auth` },
-      });
-      if (signUpError) {
-        setError(signUpError.message);
-        setLoading(false);
-        return;
-      }
-      if (!data.session) {
-        setInfo("Elküldtük a megerősítő e-mailt. Kattints a linkre, majd jelentkezz be.");
-        setLoading(false);
-        return;
-      }
-    } else {
-      const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
-      if (signInError) {
-        setError("Hibás e-mail cím vagy jelszó.");
-        setLoading(false);
-        return;
-      }
-    }
-
-    if (!(await isAdminNow())) {
-      await supabase.auth.signOut();
-      setError("Ehhez a fiókhoz nincs adminisztrátori hozzáférés.");
-      setLoading(false);
-      return;
-    }
-    navigate({ to: "/admin", replace: true });
+  if (!isBackendConfigured) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background px-4">
+        <div className="max-w-md rounded-2xl border border-border bg-card p-6 text-center">
+          <h1 className="text-lg font-semibold text-ink">A belépés még nincs beállítva</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Add meg a Supabase környezeti változókat a szerkesztő használatához.
+          </p>
+        </div>
+      </div>
+    );
   }
 
-  const input =
-    "w-full rounded-xl border border-border bg-background px-3 py-2 text-sm text-ink outline-none focus:border-brand";
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    const { error: authError } = await getSupabase().auth.signInWithPassword({ email, password });
+    setBusy(false);
+    if (authError) {
+      setError("Hibás e-mail cím vagy jelszó.");
+      return;
+    }
+    void navigate({ to: "/admin" });
+  };
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <form onSubmit={handleSubmit} className="w-full max-w-sm rounded-3xl border border-border bg-card p-8">
-        <h1 className="text-2xl font-semibold text-ink">
-          {mode === "signin" ? "Admin bejelentkezés" : "Admin fiók létrehozása"}
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Jelentkezz be a weboldal tartalmának szerkesztéséhez.
-        </p>
-        <div className="mt-6 space-y-4">
-          <label className="block space-y-1.5">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">E-mail</span>
-            <input type="email" required className={input} value={email} onChange={(e) => setEmail(e.target.value)} />
-          </label>
-          <label className="block space-y-1.5">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Jelszó</span>
-            <input
-              type="password"
-              required
-              minLength={8}
-              className={input}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </label>
-          {error && <p className="text-sm text-destructive">{error}</p>}
-          {info && <p className="text-sm text-muted-foreground">{info}</p>}
-          <button type="submit" disabled={loading} className="btn-brand w-full justify-center">
-            {loading ? "Folyamatban…" : mode === "signin" ? "Bejelentkezés" : "Fiók létrehozása"}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setMode(mode === "signin" ? "signup" : "signin");
-              setError(null);
-              setInfo(null);
-            }}
-            className="w-full text-center text-xs text-muted-foreground underline"
-          >
-            {mode === "signin" ? "Még nincs fiókod? Regisztráció" : "Van már fiókod? Bejelentkezés"}
-          </button>
-        </div>
+      <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-2xl border border-border bg-card p-6">
+        <h1 className="text-xl font-semibold text-ink">Belépés a szerkesztőbe</h1>
+        <label className="block space-y-1.5">
+          <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">E-mail cím</span>
+          <input
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm text-ink outline-none focus:border-brand"
+          />
+        </label>
+        <label className="block space-y-1.5">
+          <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Jelszó</span>
+          <input
+            type="password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm text-ink outline-none focus:border-brand"
+          />
+        </label>
+        {error && <p className="text-sm text-destructive">{error}</p>}
+        <button
+          type="submit"
+          disabled={busy}
+          className="w-full rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+        >
+          {busy ? "Belépés…" : "Belépés"}
+        </button>
       </form>
     </div>
   );

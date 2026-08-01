@@ -1,71 +1,64 @@
 import { createServerFn } from "@tanstack/react-start";
-import { createClient } from "@supabase/supabase-js";
-import type { Database } from "@/integrations/supabase/types";
 
-function serverClient() {
-  const url = process.env["SUPABASE_URL"]!;
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
-  return createClient<Database>(url, key, {
-    auth: { persistSession: false, autoRefreshToken: false },
-    global: {
-      fetch: (input, init) => {
-        const h = new Headers(init?.headers);
-        if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) h.delete("Authorization");
-        h.set("apikey", key);
-        return fetch(input, { ...init, headers: h });
-      },
-    },
-  });
+import { defaultContent } from "@/content/default-content";
+import type { SiteContent } from "@/lib/content-types";
+import { requireAdmin } from "@/lib/supabase/auth-middleware";
+
+/**
+ * The whole website document lives in one row of `site_content`
+ * (`id = 'site'`, column `doc jsonb`). Reads are public, writes are
+ * service-role only and gated by {@link requireAdmin}.
+ */
+const ROW_ID = "site";
+
+function merge(stored: unknown): SiteContent {
+  if (!stored || typeof stored !== "object") return defaultContent;
+  const doc = stored as Partial<SiteContent>;
+  return {
+    ...defaultContent,
+    ...doc,
+    settings: { ...defaultContent.settings, ...(doc.settings ?? {}) },
+  };
 }
 
-export const getSiteContent = createServerFn({ method: "GET" }).handler(async () => {
-  const db = serverClient();
-  const [
-    settings,
-    pages,
-    heroSlides,
-    services,
-    instructors,
-    cars,
-    reviews,
-    faqs,
-    examTips,
-    news,
-    gallery,
-    socialLinks,
-    navLinks,
-  ] = await Promise.all([
-    db.from("site_settings").select("key, value").order("sort_order"),
-    db.from("pages").select("*").order("sort_order"),
-    db.from("hero_slides").select("*").eq("is_active", true).order("sort_order"),
-    db.from("services").select("*").eq("is_active", true).order("sort_order"),
-    db.from("instructors").select("*").eq("is_active", true).order("sort_order"),
-    db.from("cars").select("*").eq("is_active", true).order("sort_order"),
-    db.from("reviews").select("*").eq("is_active", true).order("sort_order"),
-    db.from("faqs").select("*").eq("is_active", true).order("sort_order"),
-    db.from("exam_tips").select("*").eq("is_active", true).order("sort_order"),
-    db.from("news_items").select("*").eq("is_active", true).order("sort_order"),
-    db.from("gallery_images").select("*").eq("is_active", true).order("sort_order"),
-    db.from("social_links").select("*").eq("is_active", true).order("sort_order"),
-    db.from("nav_links").select("*").eq("is_active", true).order("sort_order"),
-  ]);
+export const getSiteContent = createServerFn({ method: "GET" }).handler(
+  async (): Promise<SiteContent> => {
+    try {
+      const { publicServerClient } = await import("@/lib/supabase/clients.server");
+      const db = publicServerClient();
+      if (!db) return defaultContent;
 
-  const map: Record<string, string> = {};
-  for (const row of settings.data ?? []) map[row.key] = row.value;
+      const { data, error } = await db
+        .from("site_content")
+        .select("doc")
+        .eq("id", ROW_ID)
+        .maybeSingle();
 
-  return {
-    settings: map,
-    pages: pages.data ?? [],
-    heroSlides: heroSlides.data ?? [],
-    services: services.data ?? [],
-    instructors: instructors.data ?? [],
-    cars: cars.data ?? [],
-    reviews: reviews.data ?? [],
-    faqs: faqs.data ?? [],
-    examTips: examTips.data ?? [],
-    news: news.data ?? [],
-    gallery: gallery.data ?? [],
-    socialLinks: socialLinks.data ?? [],
-    navLinks: navLinks.data ?? [],
-  };
-});
+      if (error || !data) return defaultContent;
+      return merge((data as { doc: unknown }).doc);
+    } catch {
+      // Backend missing or unreachable — the site still renders from code.
+      return defaultContent;
+    }
+  },
+);
+
+export const saveSiteContent = createServerFn({ method: "POST" })
+  .middleware([requireAdmin])
+  .inputValidator((input: { doc: SiteContent }) => {
+    if (!input || typeof input.doc !== "object" || input.doc === null) {
+      throw new Error("Hibás tartalom.");
+    }
+    return input;
+  })
+  .handler(async ({ data, context }) => {
+    const { adminServerClient } = await import("@/lib/supabase/clients.server");
+    const { error } = await adminServerClient()
+      .from("site_content")
+      .upsert(
+        { id: ROW_ID, doc: data.doc, updated_by: context.email, updated_at: new Date().toISOString() },
+        { onConflict: "id" },
+      );
+    if (error) throw new Error(error.message);
+    return { ok: true as const };
+  });

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { COLLECTIONS } from "@/lib/admin-schema";
+
+import { ADMIN_PAGES } from "@/lib/admin-pages";
 
 export const Route = createFileRoute("/admin/")({
   component: AdminHome,
@@ -7,33 +8,28 @@ export const Route = createFileRoute("/admin/")({
 
 function AdminHome() {
   return (
-    <div className="space-y-6">
+    <main className="min-w-0 flex-1 space-y-6 p-4 lg:p-8">
       <div>
-        <h1 className="text-2xl font-semibold text-ink">Tartalomkezelő</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Válassz egy tartalomtípust a szerkesztéshez. A módosítások mentés után azonnal megjelennek a weboldalon.
+        <h1 className="text-2xl font-semibold text-ink">Weboldal szerkesztése</h1>
+        <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+          Válaszd ki azt az oldalt, amelyet módosítani szeretnél. Minden szöveg, kép, gomb és
+          hivatkozás közvetlenül itt szerkeszthető, majd a „Módosítások mentése” gombbal azonnal
+          élesíthető.
         </p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Link
-          to="/admin/settings"
-          className="rounded-2xl border border-border bg-card p-5 hover:border-brand"
-        >
-          <div className="font-semibold text-ink">Általános beállítások</div>
-          <p className="mt-1 text-sm text-muted-foreground">Elérhetőségek, nyitvatartás, szövegek, statisztikák.</p>
-        </Link>
-        {COLLECTIONS.map((c) => (
+        {ADMIN_PAGES.map((p) => (
           <Link
-            key={c.key}
-            to="/admin/$collection"
-            params={{ collection: c.key }}
+            key={p.key}
+            to="/admin/$page"
+            params={{ page: p.key }}
             className="rounded-2xl border border-border bg-card p-5 hover:border-brand"
           >
-            <div className="font-semibold text-ink">{c.label}</div>
-            <p className="mt-1 text-sm text-muted-foreground">Elemek hozzáadása, szerkesztése, sorrendezése.</p>
+            <div className="font-semibold text-ink">{p.label}</div>
+            <p className="mt-1 text-sm text-muted-foreground">{p.description}</p>
           </Link>
         ))}
       </div>
-    </div>
+    </main>
   );
 }
