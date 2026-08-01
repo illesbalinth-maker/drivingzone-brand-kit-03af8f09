@@ -1,7 +1,8 @@
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 
-import type { PageMeta, SiteContent } from "./content-types";
+import { LOCALES, type Locale, type LocalizedContent, type PageMeta, type SiteContent } from "./content-types";
 import { getSiteContent } from "./cms.functions";
+import { useI18n } from "@/i18n/context";
 
 export type { SiteContent } from "./content-types";
 
@@ -11,8 +12,28 @@ export const siteContentQuery = queryOptions({
   staleTime: 30_000,
 });
 
-export function useSiteContent(): SiteContent {
+/** The whole bilingual document (every language version). */
+export function useSiteBundle(): LocalizedContent {
   return useSuspenseQuery(siteContentQuery).data;
+}
+
+/** Picks one language out of the bilingual document, with Hungarian fallback. */
+export function localeContent(
+  bundle: LocalizedContent | SiteContent,
+  locale: Locale = "hu",
+): SiteContent {
+  if (isBundle(bundle)) return bundle[locale] ?? bundle.hu;
+  return bundle;
+}
+
+function isBundle(value: LocalizedContent | SiteContent): value is LocalizedContent {
+  return LOCALES.some((l) => Boolean((value as Record<string, unknown>)[l]));
+}
+
+/** Content of the language the visitor is currently viewing. */
+export function useSiteContent(): SiteContent {
+  const { locale } = useI18n();
+  return localeContent(useSiteBundle(), locale);
 }
 
 /** Read a single site setting with an optional fallback. */
@@ -39,6 +60,11 @@ const EMPTY_PAGE: PageMeta = {
 };
 
 /** Page metadata by slug, safe when the entry is missing. */
-export function pageBySlug(content: SiteContent, slug: string): PageMeta {
-  return content.pages.find((p) => p.slug === slug) ?? { ...EMPTY_PAGE, slug };
+export function pageBySlug(
+  content: LocalizedContent | SiteContent,
+  slug: string,
+  locale: Locale = "hu",
+): PageMeta {
+  const doc = localeContent(content, locale);
+  return doc.pages.find((p) => p.slug === slug) ?? { ...EMPTY_PAGE, slug };
 }
