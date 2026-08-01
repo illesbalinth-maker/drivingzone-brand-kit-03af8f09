@@ -48,18 +48,22 @@ export function Header() {
                 {item.label}
               </CmsLink>
             ))}
+            <LanguageSwitcher className="ml-3" />
             <Link to="/jelentkezes" className="btn-brand ml-3">
               {t.nav.apply}
             </Link>
           </nav>
 
-          <button
-            className="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-full border border-border text-ink shrink-0"
-            onClick={() => setOpen((o) => !o)}
-            aria-label="Menü"
-          >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
+          <div className="flex items-center gap-2 lg:hidden">
+            <LanguageSwitcher />
+            <button
+              className="inline-flex items-center justify-center h-11 w-11 rounded-full border border-border text-ink shrink-0"
+              onClick={() => setOpen((o) => !o)}
+              aria-label="Menü"
+            >
+              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            </button>
+          </div>
         </div>
 
         {open && (
