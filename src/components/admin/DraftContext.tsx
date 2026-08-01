@@ -2,12 +2,17 @@ import { createContext, useCallback, useContext, useMemo, useState, type ReactNo
 import { useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 
-import { siteContentQuery, useSiteContent } from "@/lib/cms";
+import { siteContentQuery, useSiteBundle } from "@/lib/cms";
 import { saveSiteContent } from "@/lib/cms.functions";
-import type { SiteContent } from "@/lib/content-types";
+import type { Locale, LocalizedContent, SiteContent } from "@/lib/content-types";
 
 interface DraftValue {
+  /** Content of the language currently being edited. */
   draft: SiteContent;
+  /** Every language version (what gets saved). */
+  bundle: LocalizedContent;
+  locale: Locale;
+  setLocale: (l: Locale) => void;
   update: (patch: (current: SiteContent) => SiteContent) => void;
   dirty: boolean;
   saving: boolean;
@@ -26,24 +31,33 @@ export function useDraft(): DraftValue {
 }
 
 export function DraftProvider({ children }: { children: ReactNode }) {
-  const saved = useSiteContent();
+  const saved = useSiteBundle();
   const queryClient = useQueryClient();
   const persist = useServerFn(saveSiteContent);
 
-  const [draft, setDraft] = useState<SiteContent>(saved);
+  const [bundle, setBundle] = useState<LocalizedContent>(saved);
+  const [locale, setLocaleState] = useState<Locale>("hu");
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
   const [previewKey, setPreviewKey] = useState(0);
 
-  const update = useCallback((patch: (current: SiteContent) => SiteContent) => {
-    setDraft((current) => patch(current));
-    setDirty(true);
+  const setLocale = useCallback((l: Locale) => {
+    setLocaleState(l);
     setMessage("");
   }, []);
 
+  const update = useCallback(
+    (patch: (current: SiteContent) => SiteContent) => {
+      setBundle((current) => ({ ...current, [locale]: patch(current[locale]) }));
+      setDirty(true);
+      setMessage("");
+    },
+    [locale],
+  );
+
   const discard = useCallback(() => {
-    setDraft(saved);
+    setBundle(saved);
     setDirty(false);
     setMessage("A módosítások elvetve.");
   }, [saved]);
@@ -52,7 +66,7 @@ export function DraftProvider({ children }: { children: ReactNode }) {
     setSaving(true);
     setMessage("");
     try {
-      await persist({ data: { doc: draft } });
+      await persist({ data: { doc: bundle } });
       await queryClient.invalidateQueries({ queryKey: siteContentQuery.queryKey });
       setDirty(false);
       setPreviewKey((k) => k + 1);
@@ -62,11 +76,25 @@ export function DraftProvider({ children }: { children: ReactNode }) {
     } finally {
       setSaving(false);
     }
-  }, [draft, persist, queryClient]);
+  }, [bundle, persist, queryClient]);
+
+  const draft = bundle[locale] ?? bundle.hu;
 
   const value = useMemo(
-    () => ({ draft, update, dirty, saving, message, save, discard, previewKey }),
-    [draft, update, dirty, saving, message, save, discard, previewKey],
+    () => ({
+      draft,
+      bundle,
+      locale,
+      setLocale,
+      update,
+      dirty,
+      saving,
+      message,
+      save,
+      discard,
+      previewKey,
+    }),
+    [draft, bundle, locale, setLocale, update, dirty, saving, message, save, discard, previewKey],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

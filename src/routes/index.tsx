@@ -5,12 +5,12 @@ import { Section, SectionHeader } from "@/components/Section";
 import { HeroSlider } from "@/components/HeroSlider";
 import { CmsLink } from "@/components/CmsLink";
 import { SocialLinks } from "@/components/SocialLinks";
-import { pageBySlug, setting, siteContentQuery, useSiteContent } from "@/lib/cms";
+import { localeContent, pageBySlug, setting, siteContentQuery, useSiteContent } from "@/lib/cms";
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
     const content = await context.queryClient.ensureQueryData(siteContentQuery);
-    return { page: pageBySlug(content, "/"), settings: content.settings };
+    return { page: pageBySlug(content, "/"), settings: localeContent(content).settings };
   },
   head: ({ loaderData }) => {
     const s = loaderData?.settings ?? {};

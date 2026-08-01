@@ -14,7 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { I18nProvider } from "@/i18n/context";
+import { I18nProvider, useI18n } from "@/i18n/context";
 import { siteContentQuery } from "@/lib/cms";
 import { usePreviewBridge } from "@/lib/use-preview-bridge";
 
@@ -117,27 +117,32 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const bare = pathname.startsWith("/admin") || pathname.startsWith("/auth");
-  usePreviewBridge(queryClient);
-
 
   return (
     <QueryClientProvider client={queryClient}>
       <I18nProvider>
-        {bare ? (
-          <Outlet />
-        ) : (
-          <div className="flex min-h-screen flex-col">
-            <Header />
-            <main className="flex-1">
-              <Outlet />
-            </main>
-            <Footer />
-          </div>
-        )}
+        <SiteFrame queryClient={queryClient} />
       </I18nProvider>
     </QueryClientProvider>
   );
+}
 
+/** Inside the I18n provider, so the preview frame can switch language too. */
+function SiteFrame({ queryClient }: { queryClient: QueryClient }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const bare = pathname.startsWith("/admin") || pathname.startsWith("/auth");
+  const { setLocale } = useI18n();
+  usePreviewBridge(queryClient, setLocale);
+
+  if (bare) return <Outlet />;
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <Header />
+      <main className="flex-1">
+        <Outlet />
+      </main>
+      <Footer />
+    </div>
+  );
 }
