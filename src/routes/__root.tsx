@@ -14,7 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { I18nProvider } from "@/i18n/context";
+import { I18nProvider, useI18n } from "@/i18n/context";
 import { siteContentQuery } from "@/lib/cms";
 import { usePreviewBridge } from "@/lib/use-preview-bridge";
 
