@@ -23,3 +23,15 @@ export async function uploadMedia(file: File): Promise<string> {
 
   return supabase.storage.from(BUCKET).getPublicUrl(key).data.publicUrl;
 }
+
+/** Lists previously uploaded images (newest first) as public URLs. */
+export async function listMedia(limit = 60): Promise<string[]> {
+  const supabase = getSupabase();
+  const { data, error } = await supabase.storage
+    .from(BUCKET)
+    .list("", { limit, sortBy: { column: "created_at", order: "desc" } });
+  if (error) throw error;
+  return (data ?? [])
+    .filter((f) => f.name && !f.name.startsWith("."))
+    .map((f) => supabase.storage.from(BUCKET).getPublicUrl(f.name).data.publicUrl);
+}
