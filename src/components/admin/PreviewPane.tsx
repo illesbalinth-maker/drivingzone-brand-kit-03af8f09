@@ -13,7 +13,7 @@ type Device = keyof typeof DEVICES;
 
 /** Live preview of the website that reflects unsaved changes immediately. */
 export function PreviewPane({ path }: { path: string }) {
-  const { draft, previewKey } = useDraft();
+  const { bundle, locale, previewKey } = useDraft();
   const frame = useRef<HTMLIFrameElement | null>(null);
   const [device, setDevice] = useState<Device>("desktop");
 
@@ -21,7 +21,7 @@ export function PreviewPane({ path }: { path: string }) {
   useEffect(() => {
     const send = () => {
       frame.current?.contentWindow?.postMessage(
-        { type: "dz-draft", doc: draft },
+        { type: "dz-draft", doc: bundle, locale },
         window.location.origin,
       );
     };
@@ -32,7 +32,7 @@ export function PreviewPane({ path }: { path: string }) {
     };
     window.addEventListener("message", onReady);
     return () => window.removeEventListener("message", onReady);
-  }, [draft]);
+  }, [bundle, locale]);
 
   return (
     <aside className="hidden w-[520px] shrink-0 border-l border-border bg-muted/30 xl:block">
@@ -63,13 +63,13 @@ export function PreviewPane({ path }: { path: string }) {
         </div>
         <div className="flex-1 overflow-auto bg-muted/40 p-3">
           <iframe
-            key={previewKey}
             ref={frame}
-            src={previewUrl(path)}
+            key={`${previewKey}-${locale}`}
+            src={previewUrl(path, locale)}
             title="Előnézet"
             onLoad={() =>
               frame.current?.contentWindow?.postMessage(
-                { type: "dz-draft", doc: draft },
+                { type: "dz-draft", doc: bundle, locale },
                 window.location.origin,
               )
             }
