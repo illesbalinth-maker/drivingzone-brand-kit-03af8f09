@@ -5,6 +5,7 @@ import { Logo } from "./Logo";
 import { useI18n } from "@/i18n/context";
 import { CmsLink } from "./CmsLink";
 import { useSiteContent } from "@/lib/cms";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function Header() {
   const { t } = useI18n();
