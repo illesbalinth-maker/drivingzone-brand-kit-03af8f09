@@ -19,6 +19,8 @@ export function HomePage() {
     <>
       <HeroSlider />
 
+      <IconMenu />
+
       {/* SERVICES PREVIEW */}
       <Section>
         <SectionHeader
