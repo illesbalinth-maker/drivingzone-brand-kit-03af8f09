@@ -25,7 +25,19 @@ import { Route as GyikRouteImport } from './routes/gyik'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as RoIndexRouteImport } from './routes/ro.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as RoVizsgatippekRouteImport } from './routes/ro.vizsgatippek'
+import { Route as RoVelemenyekRouteImport } from './routes/ro.velemenyek'
+import { Route as RoTestepermisRouteImport } from './routes/ro.testepermis'
+import { Route as RoSzolgaltatasokRouteImport } from './routes/ro.szolgaltatasok'
+import { Route as RoSikereinkRouteImport } from './routes/ro.sikereink'
+import { Route as RoRolunkRouteImport } from './routes/ro.rolunk'
+import { Route as RoOktatokRouteImport } from './routes/ro.oktatok'
+import { Route as RoKapcsolatRouteImport } from './routes/ro.kapcsolat'
+import { Route as RoJelentkezesRouteImport } from './routes/ro.jelentkezes'
+import { Route as RoHirekRouteImport } from './routes/ro.hirek'
+import { Route as RoGyikRouteImport } from './routes/ro.gyik'
 import { Route as AdminPageRouteImport } from './routes/admin.$page'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
@@ -111,10 +123,70 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RoIndexRoute = RoIndexRouteImport.update({
+  id: '/ro/',
+  path: '/ro/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AdminRoute,
+} as any)
+const RoVizsgatippekRoute = RoVizsgatippekRouteImport.update({
+  id: '/ro/vizsgatippek',
+  path: '/ro/vizsgatippek',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoVelemenyekRoute = RoVelemenyekRouteImport.update({
+  id: '/ro/velemenyek',
+  path: '/ro/velemenyek',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoTestepermisRoute = RoTestepermisRouteImport.update({
+  id: '/ro/testepermis',
+  path: '/ro/testepermis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoSzolgaltatasokRoute = RoSzolgaltatasokRouteImport.update({
+  id: '/ro/szolgaltatasok',
+  path: '/ro/szolgaltatasok',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoSikereinkRoute = RoSikereinkRouteImport.update({
+  id: '/ro/sikereink',
+  path: '/ro/sikereink',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoRolunkRoute = RoRolunkRouteImport.update({
+  id: '/ro/rolunk',
+  path: '/ro/rolunk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoOktatokRoute = RoOktatokRouteImport.update({
+  id: '/ro/oktatok',
+  path: '/ro/oktatok',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoKapcsolatRoute = RoKapcsolatRouteImport.update({
+  id: '/ro/kapcsolat',
+  path: '/ro/kapcsolat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoJelentkezesRoute = RoJelentkezesRouteImport.update({
+  id: '/ro/jelentkezes',
+  path: '/ro/jelentkezes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoHirekRoute = RoHirekRouteImport.update({
+  id: '/ro/hirek',
+  path: '/ro/hirek',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoGyikRoute = RoGyikRouteImport.update({
+  id: '/ro/gyik',
+  path: '/ro/gyik',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AdminPageRoute = AdminPageRouteImport.update({
   id: '/$page',
@@ -160,7 +232,19 @@ export interface FileRoutesByFullPath {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/$page': typeof AdminPageRoute
+  '/ro/gyik': typeof RoGyikRoute
+  '/ro/hirek': typeof RoHirekRoute
+  '/ro/jelentkezes': typeof RoJelentkezesRoute
+  '/ro/kapcsolat': typeof RoKapcsolatRoute
+  '/ro/oktatok': typeof RoOktatokRoute
+  '/ro/rolunk': typeof RoRolunkRoute
+  '/ro/sikereink': typeof RoSikereinkRoute
+  '/ro/szolgaltatasok': typeof RoSzolgaltatasokRoute
+  '/ro/testepermis': typeof RoTestepermisRoute
+  '/ro/velemenyek': typeof RoVelemenyekRoute
+  '/ro/vizsgatippek': typeof RoVizsgatippekRoute
   '/admin/': typeof AdminIndexRoute
+  '/ro/': typeof RoIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
 }
 export interface FileRoutesByTo {
@@ -182,7 +266,19 @@ export interface FileRoutesByTo {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/$page': typeof AdminPageRoute
+  '/ro/gyik': typeof RoGyikRoute
+  '/ro/hirek': typeof RoHirekRoute
+  '/ro/jelentkezes': typeof RoJelentkezesRoute
+  '/ro/kapcsolat': typeof RoKapcsolatRoute
+  '/ro/oktatok': typeof RoOktatokRoute
+  '/ro/rolunk': typeof RoRolunkRoute
+  '/ro/sikereink': typeof RoSikereinkRoute
+  '/ro/szolgaltatasok': typeof RoSzolgaltatasokRoute
+  '/ro/testepermis': typeof RoTestepermisRoute
+  '/ro/velemenyek': typeof RoVelemenyekRoute
+  '/ro/vizsgatippek': typeof RoVizsgatippekRoute
   '/admin': typeof AdminIndexRoute
+  '/ro': typeof RoIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
 }
 export interface FileRoutesById {
@@ -206,7 +302,19 @@ export interface FileRoutesById {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/$page': typeof AdminPageRoute
+  '/ro/gyik': typeof RoGyikRoute
+  '/ro/hirek': typeof RoHirekRoute
+  '/ro/jelentkezes': typeof RoJelentkezesRoute
+  '/ro/kapcsolat': typeof RoKapcsolatRoute
+  '/ro/oktatok': typeof RoOktatokRoute
+  '/ro/rolunk': typeof RoRolunkRoute
+  '/ro/sikereink': typeof RoSikereinkRoute
+  '/ro/szolgaltatasok': typeof RoSzolgaltatasokRoute
+  '/ro/testepermis': typeof RoTestepermisRoute
+  '/ro/velemenyek': typeof RoVelemenyekRoute
+  '/ro/vizsgatippek': typeof RoVizsgatippekRoute
   '/admin/': typeof AdminIndexRoute
+  '/ro/': typeof RoIndexRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
 }
 export interface FileRouteTypes {
@@ -231,7 +339,19 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin/$page'
+    | '/ro/gyik'
+    | '/ro/hirek'
+    | '/ro/jelentkezes'
+    | '/ro/kapcsolat'
+    | '/ro/oktatok'
+    | '/ro/rolunk'
+    | '/ro/sikereink'
+    | '/ro/szolgaltatasok'
+    | '/ro/testepermis'
+    | '/ro/velemenyek'
+    | '/ro/vizsgatippek'
     | '/admin/'
+    | '/ro/'
     | '/.mcp/invoke-tool/$tool'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -253,7 +373,19 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin/$page'
+    | '/ro/gyik'
+    | '/ro/hirek'
+    | '/ro/jelentkezes'
+    | '/ro/kapcsolat'
+    | '/ro/oktatok'
+    | '/ro/rolunk'
+    | '/ro/sikereink'
+    | '/ro/szolgaltatasok'
+    | '/ro/testepermis'
+    | '/ro/velemenyek'
+    | '/ro/vizsgatippek'
     | '/admin'
+    | '/ro'
     | '/.mcp/invoke-tool/$tool'
   id:
     | '__root__'
@@ -276,7 +408,19 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin/$page'
+    | '/ro/gyik'
+    | '/ro/hirek'
+    | '/ro/jelentkezes'
+    | '/ro/kapcsolat'
+    | '/ro/oktatok'
+    | '/ro/rolunk'
+    | '/ro/sikereink'
+    | '/ro/szolgaltatasok'
+    | '/ro/testepermis'
+    | '/ro/velemenyek'
+    | '/ro/vizsgatippek'
     | '/admin/'
+    | '/ro/'
     | '/.mcp/invoke-tool/$tool'
   fileRoutesById: FileRoutesById
 }
@@ -299,6 +443,18 @@ export interface RootRouteChildren {
   VizsgatippekRoute: typeof VizsgatippekRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  RoGyikRoute: typeof RoGyikRoute
+  RoHirekRoute: typeof RoHirekRoute
+  RoJelentkezesRoute: typeof RoJelentkezesRoute
+  RoKapcsolatRoute: typeof RoKapcsolatRoute
+  RoOktatokRoute: typeof RoOktatokRoute
+  RoRolunkRoute: typeof RoRolunkRoute
+  RoSikereinkRoute: typeof RoSikereinkRoute
+  RoSzolgaltatasokRoute: typeof RoSzolgaltatasokRoute
+  RoTestepermisRoute: typeof RoTestepermisRoute
+  RoVelemenyekRoute: typeof RoVelemenyekRoute
+  RoVizsgatippekRoute: typeof RoVizsgatippekRoute
+  RoIndexRoute: typeof RoIndexRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
 }
 
@@ -416,12 +572,96 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ro/': {
+      id: '/ro/'
+      path: '/ro'
+      fullPath: '/ro/'
+      preLoaderRoute: typeof RoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/': {
       id: '/admin/'
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/ro/vizsgatippek': {
+      id: '/ro/vizsgatippek'
+      path: '/ro/vizsgatippek'
+      fullPath: '/ro/vizsgatippek'
+      preLoaderRoute: typeof RoVizsgatippekRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/velemenyek': {
+      id: '/ro/velemenyek'
+      path: '/ro/velemenyek'
+      fullPath: '/ro/velemenyek'
+      preLoaderRoute: typeof RoVelemenyekRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/testepermis': {
+      id: '/ro/testepermis'
+      path: '/ro/testepermis'
+      fullPath: '/ro/testepermis'
+      preLoaderRoute: typeof RoTestepermisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/szolgaltatasok': {
+      id: '/ro/szolgaltatasok'
+      path: '/ro/szolgaltatasok'
+      fullPath: '/ro/szolgaltatasok'
+      preLoaderRoute: typeof RoSzolgaltatasokRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/sikereink': {
+      id: '/ro/sikereink'
+      path: '/ro/sikereink'
+      fullPath: '/ro/sikereink'
+      preLoaderRoute: typeof RoSikereinkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/rolunk': {
+      id: '/ro/rolunk'
+      path: '/ro/rolunk'
+      fullPath: '/ro/rolunk'
+      preLoaderRoute: typeof RoRolunkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/oktatok': {
+      id: '/ro/oktatok'
+      path: '/ro/oktatok'
+      fullPath: '/ro/oktatok'
+      preLoaderRoute: typeof RoOktatokRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/kapcsolat': {
+      id: '/ro/kapcsolat'
+      path: '/ro/kapcsolat'
+      fullPath: '/ro/kapcsolat'
+      preLoaderRoute: typeof RoKapcsolatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/jelentkezes': {
+      id: '/ro/jelentkezes'
+      path: '/ro/jelentkezes'
+      fullPath: '/ro/jelentkezes'
+      preLoaderRoute: typeof RoJelentkezesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/hirek': {
+      id: '/ro/hirek'
+      path: '/ro/hirek'
+      fullPath: '/ro/hirek'
+      preLoaderRoute: typeof RoHirekRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/gyik': {
+      id: '/ro/gyik'
+      path: '/ro/gyik'
+      fullPath: '/ro/gyik'
+      preLoaderRoute: typeof RoGyikRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/admin/$page': {
       id: '/admin/$page'
@@ -486,6 +726,18 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  RoGyikRoute: RoGyikRoute,
+  RoHirekRoute: RoHirekRoute,
+  RoJelentkezesRoute: RoJelentkezesRoute,
+  RoKapcsolatRoute: RoKapcsolatRoute,
+  RoOktatokRoute: RoOktatokRoute,
+  RoRolunkRoute: RoRolunkRoute,
+  RoSikereinkRoute: RoSikereinkRoute,
+  RoSzolgaltatasokRoute: RoSzolgaltatasokRoute,
+  RoTestepermisRoute: RoTestepermisRoute,
+  RoVelemenyekRoute: RoVelemenyekRoute,
+  RoVizsgatippekRoute: RoVizsgatippekRoute,
+  RoIndexRoute: RoIndexRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
 }
 export const routeTree = rootRouteImport
