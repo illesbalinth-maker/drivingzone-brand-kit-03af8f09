@@ -1082,7 +1082,7 @@ export const defaultContentRo: SiteContent = {
       "id": "cf793501-47c2-49c6-8db8-e2d678745dac",
       "label": "Sfaturi pentru examen",
       "href": "/vizsgatippek",
-      "location": "footer",
+      "location": "both",
       "sort_order": 7,
       "is_active": true
     },
@@ -1098,7 +1098,7 @@ export const defaultContentRo: SiteContent = {
       "id": "748d1bfa-e4c7-4c9a-9cfc-ede189ee9fbc",
       "label": "TestePermis",
       "href": "/testepermis",
-      "location": "footer",
+      "location": "both",
       "sort_order": 9,
       "is_active": true
     },
