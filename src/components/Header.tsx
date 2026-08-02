@@ -37,7 +37,7 @@ export function Header() {
             <Logo className="h-10 sm:h-12 w-auto shrink-0" />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-0.5">
             {navItems.map((item) => (
               <CmsLink
                 key={item.id}
@@ -45,13 +45,13 @@ export function Header() {
                 activeOptions={{ exact: item.href === "/" }}
                 activeProps={{ className: "text-brand" }}
                 inactiveProps={{ className: "text-ink hover:text-brand" }}
-                className="px-3 py-2 text-sm font-medium transition-colors rounded-full"
+                className="px-2 py-1 text-xs font-medium leading-none transition-colors rounded-full"
               >
                 {item.label}
               </CmsLink>
             ))}
-            <LanguageSwitcher className="ml-3" />
-            <Link to={localizedPath("/jelentkezes", locale) as never} className="btn-brand ml-3">
+            <LanguageSwitcher className="ml-2" />
+            <Link to={localizedPath("/jelentkezes", locale) as never} className="btn-brand ml-2 text-xs">
               {t.nav.apply}
             </Link>
           </nav>
@@ -79,7 +79,7 @@ export function Header() {
                   activeOptions={{ exact: item.href === "/" }}
                   activeProps={{ className: "text-brand" }}
                   inactiveProps={{ className: "text-ink" }}
-                  className="px-3 py-3 text-base font-medium rounded-xl hover:bg-secondary"
+                  className="px-3 py-2 text-sm font-medium leading-tight rounded-xl hover:bg-secondary"
                 >
                   {item.label}
                 </CmsLink>
