@@ -13,13 +13,13 @@ import { requireAdmin } from "@/lib/supabase/auth-middleware";
  */
 const ROW_ID = "site";
 
-function mergeOne(stored: unknown): SiteContent {
-  if (!stored || typeof stored !== "object") return defaultContent;
+function mergeOne(stored: unknown, base: SiteContent): SiteContent {
+  if (!stored || typeof stored !== "object") return base;
   const doc = stored as Partial<SiteContent>;
   return {
-    ...defaultContent,
+    ...base,
     ...doc,
-    settings: { ...defaultContent.settings, ...(doc.settings ?? {}) },
+    settings: { ...base.settings, ...(doc.settings ?? {}) },
   };
 }
 
@@ -30,20 +30,18 @@ function mergeBundle(stored: unknown): LocalizedContent {
   const isBundle = LOCALES.some((l) => raw[l] && typeof raw[l] === "object");
 
   if (!isBundle) {
-    const single = mergeOne(stored);
-    return Object.fromEntries(
-      LOCALES.map((l) => [l, JSON.parse(JSON.stringify(single)) as SiteContent]),
-    ) as LocalizedContent;
+    // Legacy document: it only ever held the Hungarian copy.
+    return {
+      ...defaultBundle,
+      hu: mergeOne(stored, defaultContent),
+    };
   }
 
-  const hu = mergeOne(raw["hu"]);
   return Object.fromEntries(
-    LOCALES.map((l) => [
-      l,
-      raw[l] ? mergeOne(raw[l]) : (JSON.parse(JSON.stringify(hu)) as SiteContent),
-    ]),
+    LOCALES.map((l) => [l, mergeOne(raw[l], defaultBundle[l])]),
   ) as LocalizedContent;
 }
+
 
 export const getSiteContent = createServerFn({ method: "GET" }).handler(
   async (): Promise<LocalizedContent> => {
