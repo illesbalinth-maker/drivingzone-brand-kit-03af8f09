@@ -79,7 +79,7 @@ export function Header() {
                   activeOptions={{ exact: item.href === "/" }}
                   activeProps={{ className: "text-brand" }}
                   inactiveProps={{ className: "text-ink" }}
-                  className="px-3 py-3 text-base font-medium rounded-xl hover:bg-secondary"
+                  className="px-3 py-2 text-sm font-medium leading-tight rounded-xl hover:bg-secondary"
                 >
                   {item.label}
                 </CmsLink>
