@@ -1,6 +1,8 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useRouterState } from "@tanstack/react-router";
 import { translations, type Dict } from "./translations";
 import type { Locale } from "@/lib/content-types";
+import { localeFromPath } from "@/lib/locale-path";
 
 const STORAGE_KEY = "dz-locale";
 
@@ -13,33 +15,31 @@ interface I18nContextValue {
 const I18nContext = createContext<I18nContextValue | undefined>(undefined);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  // Always start Hungarian so SSR and hydration agree; restore the saved
-  // choice right after mount.
-  const [locale, setLocaleState] = useState<Locale>("hu");
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const urlLocale = localeFromPath(pathname);
+
+  // Used where the URL carries no language (admin panel, live preview frame).
+  const [fallbackLocale, setFallbackLocale] = useState<Locale>("hu");
+
+  const setLocale = useCallback((l: Locale) => setFallbackLocale(l), []);
+
+  // The URL is the source of truth on the public site.
+  const locale: Locale = urlLocale === "ro" ? "ro" : fallbackLocale;
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "ro" || saved === "hu") setLocaleState(saved);
-  }, []);
-
-  const setLocale = (l: Locale) => {
-    setLocaleState(l);
     try {
-      window.localStorage.setItem(STORAGE_KEY, l);
+      window.localStorage.setItem(STORAGE_KEY, locale);
     } catch {
       /* storage unavailable — the choice simply is not remembered */
     }
-  };
+  }, [locale]);
 
-  // Fallback to Hungarian when Romanian keys are missing.
-  const t = (translations[locale] as Partial<Dict> as Dict) ?? translations.hu;
-  const merged = { ...translations.hu, ...t } as Dict;
+  const value = useMemo(() => {
+    const t = (translations[locale] as Partial<Dict> as Dict) ?? translations.hu;
+    return { locale, setLocale, t: { ...translations.hu, ...t } as Dict };
+  }, [locale, setLocale]);
 
-  return (
-    <I18nContext.Provider value={{ locale, setLocale, t: merged }}>
-      {children}
-    </I18nContext.Provider>
-  );
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 
 export function useI18n() {
