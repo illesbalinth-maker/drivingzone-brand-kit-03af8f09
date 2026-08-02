@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { useI18n } from "@/i18n/context";
+import { localizedPath } from "@/lib/locale-path";
 
 /**
  * Renders a link coming from the CMS. Internal paths (optionally with a #hash)
@@ -22,6 +24,7 @@ export function CmsLink({
   inactiveProps?: Record<string, unknown>;
   activeOptions?: Record<string, unknown>;
 }) {
+  const { locale } = useI18n();
   const url = href || "/";
   const isExternal = /^(https?:)?\/\//.test(url) || url.startsWith("mailto:") || url.startsWith("tel:");
 
@@ -39,7 +42,7 @@ export function CmsLink({
     );
   }
 
-  const [to, hash] = url.split("#");
+  const [to, hash] = localizedPath(url, locale).split("#");
   return (
     <Link
       to={(to || "/") as never}
