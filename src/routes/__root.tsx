@@ -146,6 +146,7 @@ function SiteFrame({ queryClient }: { queryClient: QueryClient }) {
         <Outlet />
       </main>
       <Footer />
+      <BackToHome />
     </div>
   );
 }
