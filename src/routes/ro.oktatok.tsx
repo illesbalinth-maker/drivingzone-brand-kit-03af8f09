@@ -4,7 +4,7 @@ import { InstructorsPage } from "@/pages/oktatok";
 
 export const Route = createFileRoute("/ro/oktatok")({
   loader: async ({ context }) =>
-    pageBySlug(await context.queryClient.ensureQueryData(siteContentQuery), "/oktatok"),
+    pageBySlug(await context.queryClient.ensureQueryData(siteContentQuery), "/oktatok", "ro"),
   head: ({ loaderData }) => ({
     meta: [
       { title: loaderData?.meta_title || loaderData?.title || "Oktatók – Driving Zone" },

@@ -4,7 +4,7 @@ import { WallPage } from "@/pages/sikereink";
 
 export const Route = createFileRoute("/ro/sikereink")({
   loader: async ({ context }) =>
-    pageBySlug(await context.queryClient.ensureQueryData(siteContentQuery), "/sikereink"),
+    pageBySlug(await context.queryClient.ensureQueryData(siteContentQuery), "/sikereink", "ro"),
   head: ({ loaderData }) => ({
     meta: [
       { title: loaderData?.meta_title || loaderData?.title || "Sikereink – Driving Zone" },

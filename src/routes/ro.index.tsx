@@ -5,7 +5,7 @@ import { HomePage } from "@/pages/index";
 export const Route = createFileRoute("/ro/")({
   loader: async ({ context }) => {
     const content = await context.queryClient.ensureQueryData(siteContentQuery);
-    return { page: pageBySlug(content, "/"), settings: localeContent(content).settings };
+    return { page: pageBySlug(content, "/", "ro"), settings: localeContent(content, "ro").settings };
   },
   head: ({ loaderData }) => {
     const s = loaderData?.settings ?? {};

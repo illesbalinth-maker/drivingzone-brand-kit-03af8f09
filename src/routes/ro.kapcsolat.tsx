@@ -4,7 +4,7 @@ import { ContactPage } from "@/pages/kapcsolat";
 
 export const Route = createFileRoute("/ro/kapcsolat")({
   loader: async ({ context }) =>
-    pageBySlug(await context.queryClient.ensureQueryData(siteContentQuery), "/kapcsolat"),
+    pageBySlug(await context.queryClient.ensureQueryData(siteContentQuery), "/kapcsolat", "ro"),
   head: ({ loaderData }) => ({
     meta: [
       { title: loaderData?.meta_title || loaderData?.title || "Kapcsolat – Driving Zone" },

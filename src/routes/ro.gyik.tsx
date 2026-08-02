@@ -4,7 +4,7 @@ import { FAQPage } from "@/pages/gyik";
 
 export const Route = createFileRoute("/ro/gyik")({
   loader: async ({ context }) =>
-    pageBySlug(await context.queryClient.ensureQueryData(siteContentQuery), "/gyik"),
+    pageBySlug(await context.queryClient.ensureQueryData(siteContentQuery), "/gyik", "ro"),
   head: ({ loaderData }) => ({
     meta: [
       { title: loaderData?.meta_title || loaderData?.title || "GYIK – Driving Zone" },
