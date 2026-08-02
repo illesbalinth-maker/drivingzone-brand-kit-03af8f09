@@ -17,6 +17,7 @@ import { Footer } from "@/components/Footer";
 import { I18nProvider, useI18n } from "@/i18n/context";
 import { siteContentQuery } from "@/lib/cms";
 import { usePreviewBridge } from "@/lib/use-preview-bridge";
+import { localeFromPath } from "@/lib/locale-path";
 
 
 
@@ -102,8 +103,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   return (
-    <html lang="hu" suppressHydrationWarning>
+    <html lang={localeFromPath(pathname)} suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
