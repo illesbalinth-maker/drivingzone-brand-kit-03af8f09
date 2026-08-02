@@ -2,6 +2,7 @@ import { ArrowRight, Star, Car } from "lucide-react";
 import { ImagePlaceholder } from "@/components/Placeholder";
 import { Section, SectionHeader } from "@/components/Section";
 import { HeroSlider } from "@/components/HeroSlider";
+import { IconMenu } from "@/components/IconMenu";
 import { CmsLink } from "@/components/CmsLink";
 import { SocialLinks } from "@/components/SocialLinks";
 import { localeContent, pageBySlug, setting, siteContentQuery, useSiteContent } from "@/lib/cms";
@@ -17,6 +18,8 @@ export function HomePage() {
   return (
     <>
       <HeroSlider />
+
+      <IconMenu />
 
       {/* SERVICES PREVIEW */}
       <Section>
