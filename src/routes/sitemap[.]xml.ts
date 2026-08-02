@@ -22,7 +22,8 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const urls = paths
+        const all = [...paths, ...paths.map((p) => (p === "/" ? "/ro" : `/ro${p}`))];
+        const urls = all
           .map(
             (p) =>
               `  <url><loc>${BASE_URL}${p}</loc><changefreq>weekly</changefreq></url>`,

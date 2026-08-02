@@ -6,9 +6,10 @@ import { useI18n } from "@/i18n/context";
 import { CmsLink } from "./CmsLink";
 import { useSiteContent } from "@/lib/cms";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { localizedPath } from "@/lib/locale-path";
 
 export function Header() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const content = useSiteContent();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -32,7 +33,7 @@ export function Header() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-3 md:py-4">
-          <Link to="/" className="flex items-center min-w-0">
+          <Link to={localizedPath("/", locale) as never} className="flex items-center min-w-0">
             <Logo className="h-10 sm:h-12 w-auto shrink-0" />
           </Link>
 
@@ -50,7 +51,7 @@ export function Header() {
               </CmsLink>
             ))}
             <LanguageSwitcher className="ml-3" />
-            <Link to="/jelentkezes" className="btn-brand ml-3">
+            <Link to={localizedPath("/jelentkezes", locale) as never} className="btn-brand ml-3">
               {t.nav.apply}
             </Link>
           </nav>
@@ -84,7 +85,7 @@ export function Header() {
                 </CmsLink>
               ))}
               <Link
-                to="/jelentkezes"
+                to={localizedPath("/jelentkezes", locale) as never}
                 onClick={() => setOpen(false)}
                 className="btn-brand mt-3 self-start"
               >
