@@ -33,8 +33,11 @@ export function Header() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-3 md:py-4">
-          <Link to={localizedPath("/", locale) as never} className="flex items-center min-w-0">
+          <Link to={localizedPath("/", locale) as never} className="flex items-center min-w-0 gap-2 sm:gap-3">
             <Logo className="h-10 sm:h-12 w-auto shrink-0" />
+            <span className="hidden sm:block text-sm sm:text-base font-semibold text-ink/80 truncate">
+              Illés Autós Iskola
+            </span>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-0.5">
