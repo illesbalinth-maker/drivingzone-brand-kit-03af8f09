@@ -116,6 +116,18 @@ function AdminLayout() {
                   {p.label}
                 </Link>
               ))}
+              <Link
+                to="/admin/velemenyek-beerkezett"
+                onClick={() => setMenuOpen(false)}
+                className={`block rounded-xl px-3 py-2 text-sm ${
+                  pathname === "/admin/velemenyek-beerkezett"
+                    ? "bg-brand font-semibold text-white"
+                    : "text-ink hover:bg-muted"
+                }`}
+              >
+                Beérkezett vélemények
+              </Link>
+
             </nav>
             <div className="mt-6 space-y-2 border-t border-border pt-4">
               <a href="/" target="_blank" rel="noreferrer" className="block rounded-xl px-3 py-2 text-sm text-ink hover:bg-muted">

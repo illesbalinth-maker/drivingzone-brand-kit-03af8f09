@@ -41,7 +41,20 @@ export const translations = {
       rights: "Minden jog fenntartva.",
       tagline: "[Rövid szlogen a Driving Zone-ról]",
     },
+    reviewForm: {
+      title: "Írj véleményt",
+      intro: "A véleményed sokat segít. Jóváhagyás után jelenik meg az oldalon.",
+      name: "Neved",
+      age: "Életkor / megjegyzés (nem kötelező)",
+      rating: "Értékelés",
+      text: "A véleményed",
+      submit: "Vélemény elküldése",
+      sending: "Küldés…",
+      thanks: "Köszönjük! A véleményed jóváhagyás után jelenik meg.",
+      error: "A küldés nem sikerült.",
+    },
   },
+
   ro: {
     nav: {
       home: "Acasă",
@@ -78,7 +91,20 @@ export const translations = {
       rights: "Toate drepturile rezervate.",
       tagline: "",
     },
+    reviewForm: {
+      title: "Scrie o recenzie",
+      intro: "Părerea ta ne ajută. Recenzia apare după aprobare.",
+      name: "Nume",
+      age: "Vârstă / observație (opțional)",
+      rating: "Evaluare",
+      text: "Recenzia ta",
+      submit: "Trimite recenzia",
+      sending: "Se trimite…",
+      thanks: "Mulțumim! Recenzia ta va apărea după aprobare.",
+      error: "Trimiterea nu a reușit.",
+    },
   },
+
 } as const;
 
 export type Dict = typeof translations.hu;

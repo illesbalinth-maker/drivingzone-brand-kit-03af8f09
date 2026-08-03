@@ -29,6 +29,16 @@ function AdminHome() {
             <p className="mt-1 text-sm text-muted-foreground">{p.description}</p>
           </Link>
         ))}
+        <Link
+          to="/admin/velemenyek-beerkezett"
+          className="rounded-2xl border border-border bg-card p-5 hover:border-brand"
+        >
+          <div className="font-semibold text-ink">Beérkezett vélemények</div>
+          <p className="mt-1 text-sm text-muted-foreground">
+            A látogatók által beküldött értékelések jóváhagyása vagy elutasítása.
+          </p>
+        </Link>
+
       </div>
     </main>
   );
