@@ -43,7 +43,7 @@ export const defaultContent: SiteContent = {
     "testepermis_title": "Permis teszt",
     "testepermis_text": "Gyakorló kérdések a sikeres elméleti vizsgához.",
     "testepermis_cta_text": "TestePermis",
-    "testepermis_cta_link": "#",
+    "testepermis_cta_link": "https://app.testepermis.ro",
     "testepermis_note": "",
     "contact_address": "Kézdivásárhely\n17-es Udvartér 1-es szám",
     "contact_phone": "0786 585 405",
