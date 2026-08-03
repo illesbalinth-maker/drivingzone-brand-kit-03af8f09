@@ -43,7 +43,7 @@ export const defaultContentRo: SiteContent = {
     "testepermis_title": "Test permis",
     "testepermis_text": "Întrebări de pregătire pentru promovarea examenului teoretic.",
     "testepermis_cta_text": "TestePermis",
-    "testepermis_cta_link": "#",
+    "testepermis_cta_link": "https://app.testepermis.ro",
     "testepermis_note": "",
     "contact_address": "Kézdivásárhely\n17-es Udvartér 1-es szám",
     "contact_phone": "0786 585 405",
