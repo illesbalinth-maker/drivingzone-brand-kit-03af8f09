@@ -6,14 +6,17 @@ import { IconMenu } from "@/components/IconMenu";
 import { CmsLink } from "@/components/CmsLink";
 import { SocialLinks } from "@/components/SocialLinks";
 import { localeContent, pageBySlug, setting, siteContentQuery, useSiteContent } from "@/lib/cms";
+import { useApprovedReviews } from "@/lib/reviews";
 
 
 export function HomePage() {
   const content = useSiteContent();
   const services = content.services.filter((s) => s.show_on_home);
   const instructors = content.instructors.filter((i) => i.show_on_home);
-  const reviews = content.reviews.filter((r) => r.show_on_home);
+  const submitted = useApprovedReviews().filter((r) => r.show_on_home);
+  const reviews = [...content.reviews.filter((r) => r.show_on_home), ...submitted].slice(0, 3);
   const gallery = content.gallery.slice(0, 4);
+
 
   return (
     <>

@@ -335,6 +335,48 @@ export type Database = {
         }
         Relationships: []
       }
+      review_submissions: {
+        Row: {
+          age: string
+          created_at: string
+          id: string
+          locale: string
+          name: string
+          rating: number
+          show_on_home: boolean
+          status: string
+          submitter_hash: string
+          text: string
+          updated_at: string
+        }
+        Insert: {
+          age?: string
+          created_at?: string
+          id?: string
+          locale?: string
+          name?: string
+          rating?: number
+          show_on_home?: boolean
+          status?: string
+          submitter_hash?: string
+          text?: string
+          updated_at?: string
+        }
+        Update: {
+          age?: string
+          created_at?: string
+          id?: string
+          locale?: string
+          name?: string
+          rating?: number
+          show_on_home?: boolean
+          status?: string
+          submitter_hash?: string
+          text?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       reviews: {
         Row: {
           age: string

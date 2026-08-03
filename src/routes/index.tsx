@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { localeContent, pageBySlug, siteContentQuery } from "@/lib/cms";
+import { approvedReviewsQuery } from "@/lib/reviews";
 import { HomePage } from "@/pages/index";
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
+    void context.queryClient.ensureQueryData(approvedReviewsQuery);
     const content = await context.queryClient.ensureQueryData(siteContentQuery);
     return { page: pageBySlug(content, "/"), settings: localeContent(content).settings };
   },
