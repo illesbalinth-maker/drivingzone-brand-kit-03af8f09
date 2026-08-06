@@ -127,6 +127,17 @@ function AdminLayout() {
               >
                 Beérkezett vélemények
               </Link>
+              <Link
+                to="/admin/jelentkezesek"
+                onClick={() => setMenuOpen(false)}
+                className={`block rounded-xl px-3 py-2 text-sm ${
+                  pathname === "/admin/jelentkezesek"
+                    ? "bg-brand font-semibold text-white"
+                    : "text-ink hover:bg-muted"
+                }`}
+              >
+                Beérkezett jelentkezések
+              </Link>
 
             </nav>
             <div className="mt-6 space-y-2 border-t border-border pt-4">
