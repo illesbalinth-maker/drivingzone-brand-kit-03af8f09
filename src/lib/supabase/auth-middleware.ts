@@ -47,13 +47,7 @@ if (error || !user) {
   throw new Error("Érvénytelen munkamenet.");
 }
 
-  const supabase = createClient(url, key, {
-    auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
-    global: {
-      fetch: supabaseFetch(key),
-      headers: { Authorization: `Bearer ${token}` },
-    },
-  });
+  
 
  const email = String(user.email ?? "").toLowerCase();
   const allowed = (process.env["ADMIN_EMAILS"] ?? "")
