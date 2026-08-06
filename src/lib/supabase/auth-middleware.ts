@@ -68,5 +68,5 @@ if (error || !user) {
   }
   if (!allowed.includes(email)) throw new Error("Ehhez a fiókhoz nincs szerkesztői jogosultság.");
 
-  return next({ context: { email, userId: String(claims.sub) } });
+ return next({ context: { email, userId: user.id } });
 });
