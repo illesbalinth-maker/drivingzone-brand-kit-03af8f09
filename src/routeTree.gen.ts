@@ -39,6 +39,7 @@ import { Route as RoJelentkezesRouteImport } from './routes/ro.jelentkezes'
 import { Route as RoHirekRouteImport } from './routes/ro.hirek'
 import { Route as RoGyikRouteImport } from './routes/ro.gyik'
 import { Route as AdminVelemenyekBeerkezettRouteImport } from './routes/admin.velemenyek-beerkezett'
+import { Route as AdminJelentkezesekRouteImport } from './routes/admin.jelentkezesek'
 import { Route as AdminPageRouteImport } from './routes/admin.$page'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
@@ -195,6 +196,11 @@ const AdminVelemenyekBeerkezettRoute =
     path: '/velemenyek-beerkezett',
     getParentRoute: () => AdminRoute,
   } as any)
+const AdminJelentkezesekRoute = AdminJelentkezesekRouteImport.update({
+  id: '/jelentkezesek',
+  path: '/jelentkezesek',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminPageRoute = AdminPageRouteImport.update({
   id: '/$page',
   path: '/$page',
@@ -239,6 +245,7 @@ export interface FileRoutesByFullPath {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/$page': typeof AdminPageRoute
+  '/admin/jelentkezesek': typeof AdminJelentkezesekRoute
   '/admin/velemenyek-beerkezett': typeof AdminVelemenyekBeerkezettRoute
   '/ro/gyik': typeof RoGyikRoute
   '/ro/hirek': typeof RoHirekRoute
@@ -274,6 +281,7 @@ export interface FileRoutesByTo {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/$page': typeof AdminPageRoute
+  '/admin/jelentkezesek': typeof AdminJelentkezesekRoute
   '/admin/velemenyek-beerkezett': typeof AdminVelemenyekBeerkezettRoute
   '/ro/gyik': typeof RoGyikRoute
   '/ro/hirek': typeof RoHirekRoute
@@ -311,6 +319,7 @@ export interface FileRoutesById {
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/admin/$page': typeof AdminPageRoute
+  '/admin/jelentkezesek': typeof AdminJelentkezesekRoute
   '/admin/velemenyek-beerkezett': typeof AdminVelemenyekBeerkezettRoute
   '/ro/gyik': typeof RoGyikRoute
   '/ro/hirek': typeof RoHirekRoute
@@ -349,6 +358,7 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin/$page'
+    | '/admin/jelentkezesek'
     | '/admin/velemenyek-beerkezett'
     | '/ro/gyik'
     | '/ro/hirek'
@@ -384,6 +394,7 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin/$page'
+    | '/admin/jelentkezesek'
     | '/admin/velemenyek-beerkezett'
     | '/ro/gyik'
     | '/ro/hirek'
@@ -420,6 +431,7 @@ export interface FileRouteTypes {
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
     | '/admin/$page'
+    | '/admin/jelentkezesek'
     | '/admin/velemenyek-beerkezett'
     | '/ro/gyik'
     | '/ro/hirek'
@@ -683,6 +695,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminVelemenyekBeerkezettRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/jelentkezesek': {
+      id: '/admin/jelentkezesek'
+      path: '/jelentkezesek'
+      fullPath: '/admin/jelentkezesek'
+      preLoaderRoute: typeof AdminJelentkezesekRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/$page': {
       id: '/admin/$page'
       path: '/$page'
@@ -716,12 +735,14 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteChildren {
   AdminPageRoute: typeof AdminPageRoute
+  AdminJelentkezesekRoute: typeof AdminJelentkezesekRoute
   AdminVelemenyekBeerkezettRoute: typeof AdminVelemenyekBeerkezettRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminPageRoute: AdminPageRoute,
+  AdminJelentkezesekRoute: AdminJelentkezesekRoute,
   AdminVelemenyekBeerkezettRoute: AdminVelemenyekBeerkezettRoute,
   AdminIndexRoute: AdminIndexRoute,
 }

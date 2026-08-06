@@ -1,14 +1,47 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { PageHeader, Section } from "@/components/Section";
 import { MapPin, Phone, Mail, Clock, ArrowRight } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
 import { lines, pageBySlug, setting, siteContentQuery, useSiteContent } from "@/lib/cms";
+import { useI18n } from "@/i18n/context";
+import { submitContact } from "@/lib/contact.functions";
 
 
 export function ApplyPage() {
   const content = useSiteContent();
   const page = pageBySlug(content, "/jelentkezes");
+  const { locale } = useI18n();
+  const send = useServerFn(submitContact);
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
   const openingHours = lines(setting(content, "contact_hours"));
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setSending(true);
+    setError("");
+    try {
+      await send({
+        data: {
+          name: String(data.get("name") ?? ""),
+          email: String(data.get("email") ?? ""),
+          phone: String(data.get("phone") ?? ""),
+          message: String(data.get("message") ?? ""),
+          website: String(data.get("website") ?? ""),
+          locale,
+        },
+      });
+      form.reset();
+      setSent(true);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "A küldés nem sikerült.");
+    } finally {
+      setSending(false);
+    }
+  }
 
   return (
     <>
@@ -17,10 +50,7 @@ export function ApplyPage() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSent(true);
-              }}
+              onSubmit={onSubmit}
               className="rounded-3xl border border-border bg-card p-8 md:p-10 shadow-soft"
             >
               <div className="grid gap-5">
@@ -42,9 +72,12 @@ export function ApplyPage() {
                     placeholder="Miben segíthetünk?"
                   />
                 </div>
-                <button type="submit" className="btn-brand mt-2 w-full sm:w-auto">
+                {/* Honeypot — hidden from people, tempting for bots. */}
+                <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+                <button type="submit" disabled={sending} className="btn-brand mt-2 w-full sm:w-auto disabled:opacity-50">
                   {setting(content, "apply_form_button", "Jelentkezés")} <ArrowRight className="size-4" />
                 </button>
+                {error && <p className="text-sm text-destructive">{error}</p>}
                 {sent && (
                   <p className="text-sm text-brand font-medium fade-up">
                     {setting(content, "apply_success_text")}
@@ -53,6 +86,7 @@ export function ApplyPage() {
               </div>
             </form>
           </div>
+
 
           <aside className="lg:col-span-5">
             <div className="rounded-3xl border border-border bg-secondary/40 p-8 space-y-6">
