@@ -47,6 +47,45 @@ export type Database = {
         }
         Relationships: []
       }
+      contact_submissions: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          locale: string
+          message: string
+          name: string
+          phone: string
+          status: string
+          submitter_hash: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string
+          id?: string
+          locale?: string
+          message?: string
+          name?: string
+          phone?: string
+          status?: string
+          submitter_hash?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          locale?: string
+          message?: string
+          name?: string
+          phone?: string
+          status?: string
+          submitter_hash?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       exam_tips: {
         Row: {
           category: string
@@ -339,6 +378,7 @@ export type Database = {
         Row: {
           age: string
           created_at: string
+          email: string
           id: string
           locale: string
           name: string
@@ -352,6 +392,7 @@ export type Database = {
         Insert: {
           age?: string
           created_at?: string
+          email?: string
           id?: string
           locale?: string
           name?: string
@@ -365,6 +406,7 @@ export type Database = {
         Update: {
           age?: string
           created_at?: string
+          email?: string
           id?: string
           locale?: string
           name?: string
