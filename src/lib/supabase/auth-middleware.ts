@@ -55,11 +55,7 @@ if (error || !user) {
     },
   });
 
-  const { data, error } = await supabase.auth.getClaims(token);
-  const claims = data?.claims;
-  if (error || !claims?.sub) throw new Error("Érvénytelen munkamenet.");
-
-  const email = String(claims["email"] ?? "").toLowerCase();
+ const email = String(user.email ?? "").toLowerCase();
   const allowed = (process.env["ADMIN_EMAILS"] ?? "")
     .split(",")
     .map((e) => e.trim().toLowerCase())
