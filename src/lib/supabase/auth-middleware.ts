@@ -30,22 +30,32 @@ export const requireAdmin = createMiddleware({ type: "function" }).server(async 
   );
   if (!url || !key) throw new Error("A backend nincs beállítva.");
 
- const supabase = createClient(url, key, {
-  auth: {
-    storage: undefined,
-    persistSession: false,
-    autoRefreshToken: false,
-  },
-  global: {
-    fetch: supabaseFetch(key),
-  },
-});
+  const request = getRequest();
+  const authHeader = request?.headers?.get("authorization") ?? "";
+  const token = authHeader.toLowerCase().startsWith("bearer ")
+    ? authHeader.slice(7).trim()
+    : "";
 
-const { data: { user }, error } = await supabase.auth.getUser();
+  if (!token) throw new Error("Érvénytelen munkamenet.");
 
-if (error || !user) {
-  throw new Error("Érvénytelen munkamenet.");
-}
+  const supabase = createClient(url, key, {
+    auth: {
+      storage: undefined,
+      persistSession: false,
+      autoRefreshToken: false,
+    },
+    global: {
+      fetch: supabaseFetch(key),
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  });
+
+  const { data: { user }, error } = await supabase.auth.getUser(token);
+
+  if (error || !user) {
+    throw new Error("Érvénytelen munkamenet.");
+  }
+
 
   
 
