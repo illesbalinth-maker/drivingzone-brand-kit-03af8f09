@@ -18,6 +18,7 @@ import { BackToHome } from "@/components/BackToHome";
 import { I18nProvider, useI18n } from "@/i18n/context";
 import { siteContentQuery } from "@/lib/cms";
 import { usePreviewBridge } from "@/lib/use-preview-bridge";
+import { getSupabase, isBackendConfigured } from "@/lib/supabase/client";
 import { localeFromPath } from "@/lib/locale-path";
 
 
@@ -135,6 +136,16 @@ function SiteFrame({ queryClient }: { queryClient: QueryClient }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const bare = pathname.startsWith("/admin") || pathname.startsWith("/auth");
   const { setLocale } = useI18n();
+  const router = useRouter();
+  useEffect(() => {
+    if (!isBackendConfigured) return;
+    const { data } = getSupabase().auth.onAuthStateChange(event => {
+      if (!["SIGNED_IN", "SIGNED_OUT", "USER_UPDATED"].includes(event)) return;
+      void router.invalidate();
+      if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
+    });
+    return () => data.subscription.unsubscribe();
+  }, [router, queryClient]);
   usePreviewBridge(queryClient, setLocale);
 
   if (bare) return <Outlet />;

@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797790283527,
+      "tag": "0000_restore_bilingual_cms",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797790296890,
+      "tag": "0001_repair_admin_media_permissions",
+      "breakpoints": true
+    }
+  ]
+}

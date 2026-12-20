@@ -4,6 +4,7 @@
  * The `contact_submissions` table has no anon or authenticated policies, so
  * every read and write goes through the service role client on the server.
  */
+import { PAGE_SIZE, contactStatusSchema } from "./submission-validation";
 import { adminServerClient } from "./supabase/clients.server";
 import { submitterHash } from "./reviews.server";
 
@@ -61,12 +62,13 @@ export async function insertContact(input: ContactInput) {
   const hash = await submitterHash();
 
   const since = new Date(Date.now() - RATE_LIMIT_MINUTES * 60_000).toISOString();
-  const { count } = await db
+  const { count, error: limitError } = await db
     .from("contact_submissions")
     .select("id", { count: "exact", head: true })
     .eq("submitter_hash", hash)
     .gte("created_at", since);
 
+  if (limitError) throw new Error("A beküldés ellenőrzése nem sikerült. Próbáld újra.");
   if ((count ?? 0) > 0) {
     throw new Error("Nemrég már küldtél üzenetet. Kérjük, próbáld újra pár perc múlva.");
   }
@@ -79,27 +81,26 @@ export async function insertContact(input: ContactInput) {
   return { ok: true as const };
 }
 
-export async function listContacts(): Promise<ContactSubmission[]> {
-  const db = adminServerClient();
-  const { data, error } = await db
-    .from("contact_submissions")
-    .select("id, name, email, phone, message, status, locale, created_at")
-    .order("created_at", { ascending: false })
-    .limit(500);
+export async function listContacts(page = 0, filter = "all") {
+  let query = adminServerClient().from("contact_submissions")
+    .select("id, name, email, phone, message, status, locale, created_at", {count: "exact"})
+    .order("created_at", {ascending:false}).order("id", {ascending:false});
+  if (filter !== "all") query = query.eq("status", contactStatusSchema.parse(filter));
+  const {data,error,count} = await query.range(page * PAGE_SIZE, (page+1)*PAGE_SIZE-1);
   if (error) throw new Error(error.message);
-  return (data ?? []) as ContactSubmission[];
+  return {items: (data ?? []) as ContactSubmission[], total: count ?? 0};
 }
 
 export async function updateContact(id: string, status: ContactStatus) {
   const db = adminServerClient();
-  const { error } = await db.from("contact_submissions").update({ status }).eq("id", id);
+  const { error } = await db.from("contact_submissions").update({ status }).eq("id", id).select("id").single();
   if (error) throw new Error(error.message);
   return { ok: true as const };
 }
 
 export async function removeContact(id: string) {
   const db = adminServerClient();
-  const { error } = await db.from("contact_submissions").delete().eq("id", id);
+  const { error } = await db.from("contact_submissions").delete().eq("id", id).select("id").single();
   if (error) throw new Error(error.message);
   return { ok: true as const };
 }

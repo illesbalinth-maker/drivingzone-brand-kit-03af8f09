@@ -2,6 +2,8 @@ import { createMiddleware } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { createClient } from "@supabase/supabase-js";
 
+import { isAllowedEditor } from "../submission-validation";
+import { setResponseHeader } from "@tanstack/react-start/server";
 import { supabaseFetch } from "./fetch";
 
 function env(...names: string[]): string | undefined {
@@ -30,6 +32,7 @@ export const requireAdmin = createMiddleware({ type: "function" }).server(async 
   );
   if (!url || !key) throw new Error("A backend nincs beállítva.");
 
+  setResponseHeader("Cache-Control", "private, no-store");
   const request = getRequest();
   const authHeader = request?.headers?.get("authorization") ?? "";
   const token = authHeader.toLowerCase().startsWith("bearer ")
@@ -53,6 +56,7 @@ export const requireAdmin = createMiddleware({ type: "function" }).server(async 
   const { data: { user }, error } = await supabase.auth.getUser(token);
 
   if (error || !user) {
+    console.warn("Admin Auth verification failed", error?.status ?? "missing user");
     throw new Error("Érvénytelen munkamenet.");
   }
 
@@ -70,7 +74,7 @@ export const requireAdmin = createMiddleware({ type: "function" }).server(async 
       "Nincs beállítva szerkesztő. Add meg az ADMIN_EMAILS környezeti változót a szerveren.",
     );
   }
-  if (!allowed.includes(email)) throw new Error("Ehhez a fiókhoz nincs szerkesztői jogosultság.");
+  if (!isAllowedEditor(email, allowed.join(","))) throw new Error("Ehhez a fiókhoz nincs szerkesztői jogosultság.");
 
  return next({ context: { email, userId: user.id } });
 });

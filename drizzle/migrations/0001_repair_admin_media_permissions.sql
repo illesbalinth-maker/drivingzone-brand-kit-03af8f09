@@ -1,0 +1,12 @@
+GRANT EXECUTE ON FUNCTION public.is_admin() TO authenticated;
+REVOKE EXECUTE ON FUNCTION public.is_admin() FROM PUBLIC, anon;
+DROP POLICY "authenticated read media" ON storage.objects;
+DROP POLICY "admins manage media" ON storage.objects;
+CREATE POLICY "admin media select" ON storage.objects FOR SELECT TO authenticated USING (bucket_id='media' AND (select public.is_admin()));
+CREATE POLICY "admin media insert" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id='media' AND (select public.is_admin()));
+CREATE POLICY "admin media update" ON storage.objects FOR UPDATE TO authenticated USING (bucket_id='media' AND (select public.is_admin())) WITH CHECK (bucket_id='media' AND (select public.is_admin()));
+CREATE POLICY "admin media delete" ON storage.objects FOR DELETE TO authenticated USING (bucket_id='media' AND (select public.is_admin()));
+CREATE INDEX IF NOT EXISTS contact_submissions_created_id_idx ON public.contact_submissions(created_at DESC,id DESC);
+CREATE INDEX IF NOT EXISTS contact_submissions_hash_created_idx ON public.contact_submissions(submitter_hash,created_at DESC);
+CREATE INDEX IF NOT EXISTS review_submissions_hash_created_idx ON public.review_submissions(submitter_hash,created_at DESC);
+CREATE INDEX IF NOT EXISTS review_submissions_created_id_idx ON public.review_submissions(created_at DESC,id DESC);

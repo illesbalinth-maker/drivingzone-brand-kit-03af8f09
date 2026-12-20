@@ -14,7 +14,7 @@ export function HomePage() {
   const services = content.services.filter((s) => s.show_on_home);
   const instructors = content.instructors.filter((i) => i.show_on_home);
   const submitted = useApprovedReviews().filter((r) => r.show_on_home);
-  const reviews = [...content.reviews.filter((r) => r.show_on_home), ...submitted].slice(0, 3);
+  const reviews = [...submitted, ...content.reviews.filter((r) => r.show_on_home)].slice(0, 3);
   const gallery = content.gallery.slice(0, 4);
 
 

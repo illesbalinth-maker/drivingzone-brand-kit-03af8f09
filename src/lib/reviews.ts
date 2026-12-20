@@ -8,7 +8,10 @@ export type { PublicReview } from "./reviews.server";
 export const approvedReviewsQuery = queryOptions({
   queryKey: ["approved-reviews"],
   queryFn: () => listApprovedReviews(),
-  staleTime: 30_000,
+  staleTime: 0,
+  refetchInterval: 15_000,
+  refetchIntervalInBackground: false,
+  refetchOnWindowFocus: true,
 });
 
 /** Visitor submitted reviews that an editor has approved. */

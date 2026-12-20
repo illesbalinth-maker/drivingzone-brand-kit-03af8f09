@@ -3,6 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { defaultContent } from "@/content/default-content";
 import { defaultBundle } from "@/content/default-bundle";
 import { LOCALES, type LocalizedContent, type SiteContent } from "@/lib/content-types";
+import { bundleSchema } from "./content-validation";
 import { requireAdmin } from "@/lib/supabase/auth-middleware";
 
 /**
@@ -56,23 +57,19 @@ export const getSiteContent = createServerFn({ method: "GET" }).handler(
         .eq("id", ROW_ID)
         .maybeSingle();
 
-      if (error || !data) return defaultBundle;
+      if (error) throw new Error("A mentett weboldal nem tölthető be. Próbáld újra.");
+      if (!data) throw new Error("A weboldal tartalma még nincs mentve.");
       return mergeBundle((data as { doc: unknown }).doc);
-    } catch {
-      // Backend missing or unreachable — the site still renders from code.
-      return defaultBundle;
+    } catch (error) {
+      console.error("CMS read failed");
+      throw error;
     }
   },
 );
 
 export const saveSiteContent = createServerFn({ method: "POST" })
   .middleware([requireAdmin])
-  .inputValidator((input: { doc: LocalizedContent }) => {
-    if (!input || typeof input.doc !== "object" || input.doc === null) {
-      throw new Error("Hibás tartalom.");
-    }
-    return input;
-  })
+  .inputValidator((input: { doc: LocalizedContent }) => ({ doc: bundleSchema.parse(input.doc) }))
   .handler(async ({ data, context }) => {
     const { adminServerClient } = await import("@/lib/supabase/clients.server");
     const { error } = await adminServerClient()

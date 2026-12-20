@@ -1,3 +1,5 @@
+import { z } from "zod";
+import { idSchema, contactStatusSchema, inboxSchema } from "./submission-validation";
 import { createServerFn } from "@tanstack/react-start";
 
 import { requireAdmin } from "@/lib/supabase/auth-middleware";
@@ -15,16 +17,16 @@ export const submitContact = createServerFn({ method: "POST" })
 
 export const listContactSubmissions = createServerFn({ method: "GET" })
   .middleware([requireAdmin])
-  .handler(async (): Promise<ContactSubmission[]> => {
+  .inputValidator((input: {page: number; filter: string}) => inboxSchema.parse(input))
+  .handler(async ({data}) => {
     const { listContacts } = await import("@/lib/contact.server");
-    return listContacts();
+    return listContacts(data.page, data.filter);
   });
 
 export const setContactStatus = createServerFn({ method: "POST" })
   .middleware([requireAdmin])
   .inputValidator((input: { id: string; status: ContactStatus }) => {
-    if (!input?.id) throw new Error("Hiányzó azonosító.");
-    return input;
+    return z.object({id: idSchema, status: contactStatusSchema}).parse(input);
   })
   .handler(async ({ data }) => {
     const { updateContact } = await import("@/lib/contact.server");
@@ -34,8 +36,7 @@ export const setContactStatus = createServerFn({ method: "POST" })
 export const deleteContactSubmission = createServerFn({ method: "POST" })
   .middleware([requireAdmin])
   .inputValidator((input: { id: string }) => {
-    if (!input?.id) throw new Error("Hiányzó azonosító.");
-    return input;
+    return z.object({id: idSchema}).parse(input);
   })
   .handler(async ({ data }) => {
     const { removeContact } = await import("@/lib/contact.server");

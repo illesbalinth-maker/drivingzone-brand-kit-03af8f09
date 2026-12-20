@@ -1,3 +1,5 @@
+import { z } from "zod";
+import { idSchema, reviewStatusSchema, reviewEditSchema, inboxSchema } from "./submission-validation";
 import { createServerFn } from "@tanstack/react-start";
 
 import { requireAdmin } from "@/lib/supabase/auth-middleware";
@@ -22,16 +24,16 @@ export const submitReview = createServerFn({ method: "POST" })
 
 export const listReviewSubmissions = createServerFn({ method: "GET" })
   .middleware([requireAdmin])
-  .handler(async (): Promise<ReviewSubmission[]> => {
+  .inputValidator((input: {page: number; filter: string}) => inboxSchema.parse(input))
+  .handler(async ({data}) => {
     const { listAll } = await import("@/lib/reviews.server");
-    return listAll();
+    return listAll(data.page, data.filter);
   });
 
 export const setReviewStatus = createServerFn({ method: "POST" })
   .middleware([requireAdmin])
   .inputValidator((input: { id: string; status?: ReviewStatus; show_on_home?: boolean }) => {
-    if (!input?.id) throw new Error("Hiányzó azonosító.");
-    return input;
+    return z.object({id: idSchema, status: reviewStatusSchema.optional(), show_on_home: z.boolean().optional()}).parse(input);
   })
   .handler(async ({ data }) => {
     const { updateSubmission } = await import("@/lib/reviews.server");
@@ -44,10 +46,18 @@ export const setReviewStatus = createServerFn({ method: "POST" })
 export const deleteReviewSubmission = createServerFn({ method: "POST" })
   .middleware([requireAdmin])
   .inputValidator((input: { id: string }) => {
-    if (!input?.id) throw new Error("Hiányzó azonosító.");
-    return input;
+    return z.object({id: idSchema}).parse(input);
   })
   .handler(async ({ data }) => {
     const { removeSubmission } = await import("@/lib/reviews.server");
     return removeSubmission(data.id);
+  });
+
+export const editReviewSubmission = createServerFn({ method: "POST" })
+  .middleware([requireAdmin])
+  .inputValidator((input: {id: string; name: string; age: string; text: string; rating: number}) => reviewEditSchema.extend({id: idSchema}).parse(input))
+  .handler(async ({data}) => {
+    const { editSubmission } = await import("./reviews.server");
+    const {id, ...patch} = data;
+    return editSubmission(id, patch);
   });

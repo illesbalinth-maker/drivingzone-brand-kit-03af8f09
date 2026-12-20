@@ -1,4 +1,5 @@
 import { createFileRoute, redirect, Outlet, Link, useRouterState } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import { Suspense, useState } from "react";
 
 import { getSupabase, isBackendConfigured } from "@/lib/supabase/client";
@@ -65,6 +66,7 @@ function SaveBar() {
 }
 
 function AdminLayout() {
+  const queryClient = useQueryClient();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -146,8 +148,10 @@ function AdminLayout() {
               </a>
               <button
                 onClick={async () => {
+                  await queryClient.cancelQueries();
+                  queryClient.clear();
                   await getSupabase().auth.signOut();
-                  window.location.href = "/auth";
+                  window.location.replace("/auth");
                 }}
                 className="w-full rounded-xl px-3 py-2 text-left text-sm text-destructive hover:bg-muted"
               >

@@ -1,6 +1,7 @@
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 
 import { LOCALES, type Locale, type LocalizedContent, type PageMeta, type SiteContent } from "./content-types";
+import { visibleContent } from "./content-validation";
 import { getSiteContent } from "./cms.functions";
 import { useI18n } from "@/i18n/context";
 
@@ -33,7 +34,7 @@ function isBundle(value: LocalizedContent | SiteContent): value is LocalizedCont
 /** Content of the language the visitor is currently viewing. */
 export function useSiteContent(): SiteContent {
   const { locale } = useI18n();
-  return localeContent(useSiteBundle(), locale);
+  return visibleContent(localeContent(useSiteBundle(), locale));
 }
 
 /** Read a single site setting with an optional fallback. */

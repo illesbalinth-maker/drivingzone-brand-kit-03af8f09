@@ -5,6 +5,7 @@
  * `review_submissions` table has no anon/authenticated policies, so pending
  * content can never leak to the public site.
  */
+import { PAGE_SIZE, reviewStatusSchema } from "./submission-validation";
 import { getRequestHeader } from "@tanstack/react-start/server";
 
 import { adminServerClient } from "./supabase/clients.server";
@@ -49,12 +50,12 @@ export function validateSubmission(input: SubmitInput) {
   const name = clean(input.name, 80);
   const age = clean(input.age, 60);
   const text = String(input.text ?? "").trim().slice(0, 1000);
-  const rating = Math.min(5, Math.max(1, Math.round(Number(input.rating) || 0)));
+  const rating = Number(input.rating);
   const locale = input.locale === "ro" ? "ro" : "hu";
 
   if (name.length < 2) throw new Error("Kérjük, add meg a neved.");
   if (text.length < 10) throw new Error("A vélemény túl rövid.");
-  if (!Number.isFinite(rating) || rating < 1) throw new Error("Válassz csillagot.");
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) throw new Error("Válassz csillagot.");
 
   return { name, age, text, rating, locale };
 }
@@ -80,12 +81,13 @@ export async function insertSubmission(input: SubmitInput) {
   const hash = await submitterHash();
 
   const since = new Date(Date.now() - RATE_LIMIT_MINUTES * 60_000).toISOString();
-  const { count } = await db
+  const { count, error: limitError } = await db
     .from("review_submissions")
     .select("id", { count: "exact", head: true })
     .eq("submitter_hash", hash)
     .gte("created_at", since);
 
+  if (limitError) throw new Error("A beküldés ellenőrzése nem sikerült. Próbáld újra.");
   if ((count ?? 0) > 0) {
     throw new Error("Nemrég már küldtél be véleményt. Kérjük, próbáld újra pár perc múlva.");
   }
@@ -114,15 +116,14 @@ export async function listApproved(): Promise<PublicReview[]> {
   }
 }
 
-export async function listAll(): Promise<ReviewSubmission[]> {
-  const db = adminServerClient();
-  const { data, error } = await db
-    .from("review_submissions")
-    .select("id, name, age, text, rating, show_on_home, created_at, status, locale")
-    .order("created_at", { ascending: false })
-    .limit(500);
+export async function listAll(page=0, filter="all") {
+  let query = adminServerClient().from("review_submissions")
+    .select("id, name, age, text, rating, show_on_home, created_at, status, locale", {count: "exact"})
+    .order("created_at", {ascending:false}).order("id", {ascending:false});
+  if (filter !== "all") query = query.eq("status", reviewStatusSchema.parse(filter));
+  const {data,error,count} = await query.range(page*PAGE_SIZE,(page+1)*PAGE_SIZE-1);
   if (error) throw new Error(error.message);
-  return (data ?? []) as ReviewSubmission[];
+  return {items: (data ?? []) as ReviewSubmission[], total: count ?? 0};
 }
 
 export async function updateSubmission(
@@ -130,14 +131,20 @@ export async function updateSubmission(
   patch: { status?: ReviewStatus; show_on_home?: boolean },
 ) {
   const db = adminServerClient();
-  const { error } = await db.from("review_submissions").update(patch).eq("id", id);
+  const { error } = await db.from("review_submissions").update(patch).eq("id", id).select("id").single();
   if (error) throw new Error(error.message);
   return { ok: true as const };
 }
 
 export async function removeSubmission(id: string) {
   const db = adminServerClient();
-  const { error } = await db.from("review_submissions").delete().eq("id", id);
+  const { error } = await db.from("review_submissions").delete().eq("id", id).select("id").single();
   if (error) throw new Error(error.message);
   return { ok: true as const };
+}
+
+export async function editSubmission(id: string, patch: {name:string;age:string;text:string;rating:number}) {
+  const {error} = await adminServerClient().from("review_submissions").update(patch).eq("id",id).select("id").single();
+  if (error) throw new Error(error.message);
+  return {ok: true as const};
 }

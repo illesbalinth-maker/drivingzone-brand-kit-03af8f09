@@ -8,13 +8,10 @@ import { getSupabase, isBackendConfigured } from "./client";
  */
 export const attachSupabaseAuth = createMiddleware({ type: "function" }).client(
   async ({ next }) => {
-    if (!isBackendConfigured) return next();
-    try {
-      const { data } = await getSupabase().auth.getSession();
-      const token = data.session?.access_token;
-      return next({ headers: token ? { Authorization: `Bearer ${token}` } : {} });
-    } catch {
-      return next();
-    }
+    if (typeof window === "undefined" || !isBackendConfigured) return next();
+    const { data, error } = await getSupabase().auth.getSession();
+    if (error) throw new Error("A munkamenet nem tölthető be. Jelentkezz be újra.");
+    const token = data.session?.access_token;
+    return next({ headers: token ? { Authorization: `Bearer ${token}` } : {} });
   },
 );
