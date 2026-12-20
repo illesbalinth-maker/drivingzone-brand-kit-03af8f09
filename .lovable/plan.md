@@ -46,7 +46,7 @@ Restore applications, moderation, images, and visual editing. Preserve design, b
 - Verify insertion with real form submissions and permanent row readback. Keep submission endpoints public but validated and spam-protected; keep application details private.
 - Handle rate-limit query failures explicitly; validate contact formats, status values, and identifiers.
 - Replace the 500-row truncation with paginated access to every application. Make New, Read, and All states clear, with record details accessible and reliable mark-read/unread and delete operations.
-- Add retryable loading and mutation states, prevent duplicate clicks, and provide success/error feedback in the active site language.
+- Provide loading/retry states, prevent duplicate clicks, and localize feedback.
 
 ### 5. Complete incoming review management
 
@@ -61,9 +61,9 @@ Restore applications, moderation, images, and visual editing. Preserve design, b
 
 - Use the Storage API for uploading, listing, and deleting files, with image-type/size validation, progress, preview, and retryable errors.
 - Keep the bucket private. Preview unsaved library images with authorized temporary access. Serve public images through a narrow read-only image endpoint that permits only paths referenced by published CMS content; reject arbitrary bucket/path access.
-- Use new unique object paths when replacing images to avoid stale cached replacements. Save the new content reference only after upload succeeds.
+- Replace with unique image paths; save references only after successful upload.
 - Separate removing a reference from deleting a stored file. Require confirmation for storage deletion, check references across both languages, and refuse deletion while an image is still used.
-- Preserve all existing local and stored image references; never bulk-delete unused files or migrate them to a public bucket.
+- Preserve existing references; no bulk deletion or public-bucket migration.
 
 ### 7. Audit all existing content editors and public pages
 
