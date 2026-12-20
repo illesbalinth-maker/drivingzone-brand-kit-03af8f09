@@ -2,7 +2,7 @@
 
 ## Goal and safeguards
 
-Restore permanent application storage, review moderation, image management, and all existing visual content editing without rebuilding the site. Preserve the design, branding, HU/RO languages, existing accounts, records, tables, and image references. Keep RLS enabled and private credentials server-only. No placeholder replacement or broad administrator grants.
+Restore applications, moderation, images, and visual editing. Preserve design, branding, HU/RO, accounts, records, tables, and references. Keep RLS and server-only secrets. No rebuild, placeholders, or unrestricted admin grants.
 
 ## Findings verified in this audit
 
@@ -24,7 +24,7 @@ Restore permanent application storage, review moderation, image management, and 
 - Log only safe failure-step and status diagnostics, never credentials or tokens.
 - Compare preview and published configuration without exposing values. Repair a stale managed credential binding only if the verification identifies it.
 - Use one session and token attachment path for login, refresh, renewal, and sign-out. Preserve `ADMIN_EMAILS` authorization.
-- Distinguish an expired/missing session from an authenticated account without editor access. Offer sign-in again for an expired session while preserving unsaved edits where practical.
+- Distinguish expired sessions from denied editor access; allow sign-in again and preserve unsaved edits.
 - Protect every private server action, not just navigation. Add supported same-origin CSRF protection and safe error handling without masking the original failure.
 
 ### 2. Restore real CMS persistence safely
@@ -70,7 +70,7 @@ Restore permanent application storage, review moderation, image management, and 
 - Exercise create/read/edit/delete/reorder/hide/save for slides, services, instructors, cars, gallery, testimonials, FAQ, tips, news, navigation, and social links.
 - Verify metadata, settings, links, and HU/RO saving/rendering. Do not add an unrelated page builder.
 - Apply visibility rules consistently across all public consumers, while leaving hidden items available to the administrator.
-- Check internal navigation, TestePermis links, live draft preview, and image changes for regressions without changing the visual layout.
+- Check navigation, TestePermis, draft preview, and images without redesign.
 
 ## Technical details
 
