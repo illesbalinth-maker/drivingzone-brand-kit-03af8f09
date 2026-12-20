@@ -9,110 +9,45 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as VizsgatippekRouteImport } from './routes/vizsgatippek'
-import { Route as VelemenyekRouteImport } from './routes/velemenyek'
-import { Route as TestepermisRouteImport } from './routes/testepermis'
-import { Route as SzolgaltatasokRouteImport } from './routes/szolgaltatasok'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SikereinkRouteImport } from './routes/sikereink'
-import { Route as RolunkRouteImport } from './routes/rolunk'
-import { Route as OktatokRouteImport } from './routes/oktatok'
-import { Route as McpRouteImport } from './routes/mcp'
-import { Route as KapcsolatRouteImport } from './routes/kapcsolat'
-import { Route as JelentkezesRouteImport } from './routes/jelentkezes'
-import { Route as HirekRouteImport } from './routes/hirek'
-import { Route as GyikRouteImport } from './routes/gyik'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as RoIndexRouteImport } from './routes/ro.index'
-import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as RoVizsgatippekRouteImport } from './routes/ro.vizsgatippek'
-import { Route as RoVelemenyekRouteImport } from './routes/ro.velemenyek'
-import { Route as RoTestepermisRouteImport } from './routes/ro.testepermis'
-import { Route as RoSzolgaltatasokRouteImport } from './routes/ro.szolgaltatasok'
-import { Route as RoSikereinkRouteImport } from './routes/ro.sikereink'
-import { Route as RoRolunkRouteImport } from './routes/ro.rolunk'
-import { Route as RoOktatokRouteImport } from './routes/ro.oktatok'
-import { Route as RoKapcsolatRouteImport } from './routes/ro.kapcsolat'
-import { Route as RoJelentkezesRouteImport } from './routes/ro.jelentkezes'
-import { Route as RoHirekRouteImport } from './routes/ro.hirek'
-import { Route as RoGyikRouteImport } from './routes/ro.gyik'
-import { Route as AdminVelemenyekBeerkezettRouteImport } from './routes/admin.velemenyek-beerkezett'
-import { Route as AdminJelentkezesekRouteImport } from './routes/admin.jelentkezesek'
-import { Route as AdminPageRouteImport } from './routes/admin.$page'
-import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as GyikRouteImport } from './routes/gyik'
+import { Route as HirekRouteImport } from './routes/hirek'
+import { Route as JelentkezesRouteImport } from './routes/jelentkezes'
+import { Route as KapcsolatRouteImport } from './routes/kapcsolat'
+import { Route as McpRouteImport } from './routes/mcp'
+import { Route as OktatokRouteImport } from './routes/oktatok'
+import { Route as RolunkRouteImport } from './routes/rolunk'
+import { Route as SikereinkRouteImport } from './routes/sikereink'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SzolgaltatasokRouteImport } from './routes/szolgaltatasok'
+import { Route as TestepermisRouteImport } from './routes/testepermis'
+import { Route as VelemenyekRouteImport } from './routes/velemenyek'
+import { Route as VizsgatippekRouteImport } from './routes/vizsgatippek'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminPageRouteImport } from './routes/admin.$page'
+import { Route as AdminJelentkezesekRouteImport } from './routes/admin.jelentkezesek'
+import { Route as AdminVelemenyekBeerkezettRouteImport } from './routes/admin.velemenyek-beerkezett'
+import { Route as RoIndexRouteImport } from './routes/ro.index'
+import { Route as RoGyikRouteImport } from './routes/ro.gyik'
+import { Route as RoHirekRouteImport } from './routes/ro.hirek'
+import { Route as RoJelentkezesRouteImport } from './routes/ro.jelentkezes'
+import { Route as RoKapcsolatRouteImport } from './routes/ro.kapcsolat'
+import { Route as RoOktatokRouteImport } from './routes/ro.oktatok'
+import { Route as RoRolunkRouteImport } from './routes/ro.rolunk'
+import { Route as RoSikereinkRouteImport } from './routes/ro.sikereink'
+import { Route as RoSzolgaltatasokRouteImport } from './routes/ro.szolgaltatasok'
+import { Route as RoTestepermisRouteImport } from './routes/ro.testepermis'
+import { Route as RoVelemenyekRouteImport } from './routes/ro.velemenyek'
+import { Route as RoVizsgatippekRouteImport } from './routes/ro.vizsgatippek'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 
-const VizsgatippekRoute = VizsgatippekRouteImport.update({
-  id: '/vizsgatippek',
-  path: '/vizsgatippek',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const VelemenyekRoute = VelemenyekRouteImport.update({
-  id: '/velemenyek',
-  path: '/velemenyek',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TestepermisRoute = TestepermisRouteImport.update({
-  id: '/testepermis',
-  path: '/testepermis',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SzolgaltatasokRoute = SzolgaltatasokRouteImport.update({
-  id: '/szolgaltatasok',
-  path: '/szolgaltatasok',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SikereinkRoute = SikereinkRouteImport.update({
-  id: '/sikereink',
-  path: '/sikereink',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RolunkRoute = RolunkRouteImport.update({
-  id: '/rolunk',
-  path: '/rolunk',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OktatokRoute = OktatokRouteImport.update({
-  id: '/oktatok',
-  path: '/oktatok',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const McpRoute = McpRouteImport.update({
-  id: '/mcp',
-  path: '/mcp',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const KapcsolatRoute = KapcsolatRouteImport.update({
-  id: '/kapcsolat',
-  path: '/kapcsolat',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const JelentkezesRoute = JelentkezesRouteImport.update({
-  id: '/jelentkezes',
-  path: '/jelentkezes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HirekRoute = HirekRouteImport.update({
-  id: '/hirek',
-  path: '/hirek',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GyikRoute = GyikRouteImport.update({
-  id: '/gyik',
-  path: '/gyik',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -120,85 +55,91 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RoIndexRoute = RoIndexRouteImport.update({
-  id: '/ro/',
-  path: '/ro/',
+const GyikRoute = GyikRouteImport.update({
+  id: '/gyik',
+  path: '/gyik',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HirekRoute = HirekRouteImport.update({
+  id: '/hirek',
+  path: '/hirek',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JelentkezesRoute = JelentkezesRouteImport.update({
+  id: '/jelentkezes',
+  path: '/jelentkezes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KapcsolatRoute = KapcsolatRouteImport.update({
+  id: '/kapcsolat',
+  path: '/kapcsolat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OktatokRoute = OktatokRouteImport.update({
+  id: '/oktatok',
+  path: '/oktatok',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RolunkRoute = RolunkRouteImport.update({
+  id: '/rolunk',
+  path: '/rolunk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SikereinkRoute = SikereinkRouteImport.update({
+  id: '/sikereink',
+  path: '/sikereink',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SzolgaltatasokRoute = SzolgaltatasokRouteImport.update({
+  id: '/szolgaltatasok',
+  path: '/szolgaltatasok',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestepermisRoute = TestepermisRouteImport.update({
+  id: '/testepermis',
+  path: '/testepermis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VelemenyekRoute = VelemenyekRouteImport.update({
+  id: '/velemenyek',
+  path: '/velemenyek',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VizsgatippekRoute = VizsgatippekRouteImport.update({
+  id: '/vizsgatippek',
+  path: '/vizsgatippek',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Char91DotmcpChar93ListToolsRoute =
+  Char91DotmcpChar93ListToolsRouteImport.update({
+    id: '/.mcp/list-tools',
+    path: '/.mcp/list-tools',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AdminRoute,
-} as any)
-const RoVizsgatippekRoute = RoVizsgatippekRouteImport.update({
-  id: '/ro/vizsgatippek',
-  path: '/ro/vizsgatippek',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoVelemenyekRoute = RoVelemenyekRouteImport.update({
-  id: '/ro/velemenyek',
-  path: '/ro/velemenyek',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoTestepermisRoute = RoTestepermisRouteImport.update({
-  id: '/ro/testepermis',
-  path: '/ro/testepermis',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoSzolgaltatasokRoute = RoSzolgaltatasokRouteImport.update({
-  id: '/ro/szolgaltatasok',
-  path: '/ro/szolgaltatasok',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoSikereinkRoute = RoSikereinkRouteImport.update({
-  id: '/ro/sikereink',
-  path: '/ro/sikereink',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoRolunkRoute = RoRolunkRouteImport.update({
-  id: '/ro/rolunk',
-  path: '/ro/rolunk',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoOktatokRoute = RoOktatokRouteImport.update({
-  id: '/ro/oktatok',
-  path: '/ro/oktatok',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoKapcsolatRoute = RoKapcsolatRouteImport.update({
-  id: '/ro/kapcsolat',
-  path: '/ro/kapcsolat',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoJelentkezesRoute = RoJelentkezesRouteImport.update({
-  id: '/ro/jelentkezes',
-  path: '/ro/jelentkezes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoHirekRoute = RoHirekRouteImport.update({
-  id: '/ro/hirek',
-  path: '/ro/hirek',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoGyikRoute = RoGyikRouteImport.update({
-  id: '/ro/gyik',
-  path: '/ro/gyik',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminVelemenyekBeerkezettRoute =
-  AdminVelemenyekBeerkezettRouteImport.update({
-    id: '/velemenyek-beerkezett',
-    path: '/velemenyek-beerkezett',
-    getParentRoute: () => AdminRoute,
-  } as any)
-const AdminJelentkezesekRoute = AdminJelentkezesekRouteImport.update({
-  id: '/jelentkezesek',
-  path: '/jelentkezesek',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminPageRoute = AdminPageRouteImport.update({
@@ -206,18 +147,77 @@ const AdminPageRoute = AdminPageRouteImport.update({
   path: '/$page',
   getParentRoute: () => AdminRoute,
 } as any)
-const Char91DotwellKnownChar93OauthProtectedResourceRoute =
-  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
-    id: '/.well-known/oauth-protected-resource',
-    path: '/.well-known/oauth-protected-resource',
-    getParentRoute: () => rootRouteImport,
+const AdminJelentkezesekRoute = AdminJelentkezesekRouteImport.update({
+  id: '/jelentkezesek',
+  path: '/jelentkezesek',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminVelemenyekBeerkezettRoute =
+  AdminVelemenyekBeerkezettRouteImport.update({
+    id: '/velemenyek-beerkezett',
+    path: '/velemenyek-beerkezett',
+    getParentRoute: () => AdminRoute,
   } as any)
-const Char91DotmcpChar93ListToolsRoute =
-  Char91DotmcpChar93ListToolsRouteImport.update({
-    id: '/.mcp/list-tools',
-    path: '/.mcp/list-tools',
-    getParentRoute: () => rootRouteImport,
-  } as any)
+const RoIndexRoute = RoIndexRouteImport.update({
+  id: '/ro/',
+  path: '/ro/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoGyikRoute = RoGyikRouteImport.update({
+  id: '/ro/gyik',
+  path: '/ro/gyik',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoHirekRoute = RoHirekRouteImport.update({
+  id: '/ro/hirek',
+  path: '/ro/hirek',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoJelentkezesRoute = RoJelentkezesRouteImport.update({
+  id: '/ro/jelentkezes',
+  path: '/ro/jelentkezes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoKapcsolatRoute = RoKapcsolatRouteImport.update({
+  id: '/ro/kapcsolat',
+  path: '/ro/kapcsolat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoOktatokRoute = RoOktatokRouteImport.update({
+  id: '/ro/oktatok',
+  path: '/ro/oktatok',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoRolunkRoute = RoRolunkRouteImport.update({
+  id: '/ro/rolunk',
+  path: '/ro/rolunk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoSikereinkRoute = RoSikereinkRouteImport.update({
+  id: '/ro/sikereink',
+  path: '/ro/sikereink',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoSzolgaltatasokRoute = RoSzolgaltatasokRouteImport.update({
+  id: '/ro/szolgaltatasok',
+  path: '/ro/szolgaltatasok',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoTestepermisRoute = RoTestepermisRouteImport.update({
+  id: '/ro/testepermis',
+  path: '/ro/testepermis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoVelemenyekRoute = RoVelemenyekRouteImport.update({
+  id: '/ro/velemenyek',
+  path: '/ro/velemenyek',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoVizsgatippekRoute = RoVizsgatippekRouteImport.update({
+  id: '/ro/vizsgatippek',
+  path: '/ro/vizsgatippek',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Char91DotmcpChar93InvokeToolToolRoute =
   Char91DotmcpChar93InvokeToolToolRouteImport.update({
     id: '/.mcp/invoke-tool/$tool',
@@ -485,102 +485,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/vizsgatippek': {
-      id: '/vizsgatippek'
-      path: '/vizsgatippek'
-      fullPath: '/vizsgatippek'
-      preLoaderRoute: typeof VizsgatippekRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/velemenyek': {
-      id: '/velemenyek'
-      path: '/velemenyek'
-      fullPath: '/velemenyek'
-      preLoaderRoute: typeof VelemenyekRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/testepermis': {
-      id: '/testepermis'
-      path: '/testepermis'
-      fullPath: '/testepermis'
-      preLoaderRoute: typeof TestepermisRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/szolgaltatasok': {
-      id: '/szolgaltatasok'
-      path: '/szolgaltatasok'
-      fullPath: '/szolgaltatasok'
-      preLoaderRoute: typeof SzolgaltatasokRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sikereink': {
-      id: '/sikereink'
-      path: '/sikereink'
-      fullPath: '/sikereink'
-      preLoaderRoute: typeof SikereinkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/rolunk': {
-      id: '/rolunk'
-      path: '/rolunk'
-      fullPath: '/rolunk'
-      preLoaderRoute: typeof RolunkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/oktatok': {
-      id: '/oktatok'
-      path: '/oktatok'
-      fullPath: '/oktatok'
-      preLoaderRoute: typeof OktatokRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mcp': {
-      id: '/mcp'
-      path: '/mcp'
-      fullPath: '/mcp'
-      preLoaderRoute: typeof McpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/kapcsolat': {
-      id: '/kapcsolat'
-      path: '/kapcsolat'
-      fullPath: '/kapcsolat'
-      preLoaderRoute: typeof KapcsolatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/jelentkezes': {
-      id: '/jelentkezes'
-      path: '/jelentkezes'
-      fullPath: '/jelentkezes'
-      preLoaderRoute: typeof JelentkezesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hirek': {
-      id: '/hirek'
-      path: '/hirek'
-      fullPath: '/hirek'
-      preLoaderRoute: typeof HirekRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/gyik': {
-      id: '/gyik'
-      path: '/gyik'
-      fullPath: '/gyik'
-      preLoaderRoute: typeof GyikRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -590,18 +499,116 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/ro/': {
-      id: '/ro/'
-      path: '/ro'
-      fullPath: '/ro/'
-      preLoaderRoute: typeof RoIndexRouteImport
+    '/gyik': {
+      id: '/gyik'
+      path: '/gyik'
+      fullPath: '/gyik'
+      preLoaderRoute: typeof GyikRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hirek': {
+      id: '/hirek'
+      path: '/hirek'
+      fullPath: '/hirek'
+      preLoaderRoute: typeof HirekRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jelentkezes': {
+      id: '/jelentkezes'
+      path: '/jelentkezes'
+      fullPath: '/jelentkezes'
+      preLoaderRoute: typeof JelentkezesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kapcsolat': {
+      id: '/kapcsolat'
+      path: '/kapcsolat'
+      fullPath: '/kapcsolat'
+      preLoaderRoute: typeof KapcsolatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oktatok': {
+      id: '/oktatok'
+      path: '/oktatok'
+      fullPath: '/oktatok'
+      preLoaderRoute: typeof OktatokRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rolunk': {
+      id: '/rolunk'
+      path: '/rolunk'
+      fullPath: '/rolunk'
+      preLoaderRoute: typeof RolunkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sikereink': {
+      id: '/sikereink'
+      path: '/sikereink'
+      fullPath: '/sikereink'
+      preLoaderRoute: typeof SikereinkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/szolgaltatasok': {
+      id: '/szolgaltatasok'
+      path: '/szolgaltatasok'
+      fullPath: '/szolgaltatasok'
+      preLoaderRoute: typeof SzolgaltatasokRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testepermis': {
+      id: '/testepermis'
+      path: '/testepermis'
+      fullPath: '/testepermis'
+      preLoaderRoute: typeof TestepermisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/velemenyek': {
+      id: '/velemenyek'
+      path: '/velemenyek'
+      fullPath: '/velemenyek'
+      preLoaderRoute: typeof VelemenyekRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vizsgatippek': {
+      id: '/vizsgatippek'
+      path: '/vizsgatippek'
+      fullPath: '/vizsgatippek'
+      preLoaderRoute: typeof VizsgatippekRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.mcp/list-tools': {
+      id: '/.mcp/list-tools'
+      path: '/.mcp/list-tools'
+      fullPath: '/.mcp/list-tools'
+      preLoaderRoute: typeof Char91DotmcpChar93ListToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -611,88 +618,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/ro/vizsgatippek': {
-      id: '/ro/vizsgatippek'
-      path: '/ro/vizsgatippek'
-      fullPath: '/ro/vizsgatippek'
-      preLoaderRoute: typeof RoVizsgatippekRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro/velemenyek': {
-      id: '/ro/velemenyek'
-      path: '/ro/velemenyek'
-      fullPath: '/ro/velemenyek'
-      preLoaderRoute: typeof RoVelemenyekRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro/testepermis': {
-      id: '/ro/testepermis'
-      path: '/ro/testepermis'
-      fullPath: '/ro/testepermis'
-      preLoaderRoute: typeof RoTestepermisRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro/szolgaltatasok': {
-      id: '/ro/szolgaltatasok'
-      path: '/ro/szolgaltatasok'
-      fullPath: '/ro/szolgaltatasok'
-      preLoaderRoute: typeof RoSzolgaltatasokRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro/sikereink': {
-      id: '/ro/sikereink'
-      path: '/ro/sikereink'
-      fullPath: '/ro/sikereink'
-      preLoaderRoute: typeof RoSikereinkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro/rolunk': {
-      id: '/ro/rolunk'
-      path: '/ro/rolunk'
-      fullPath: '/ro/rolunk'
-      preLoaderRoute: typeof RoRolunkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro/oktatok': {
-      id: '/ro/oktatok'
-      path: '/ro/oktatok'
-      fullPath: '/ro/oktatok'
-      preLoaderRoute: typeof RoOktatokRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro/kapcsolat': {
-      id: '/ro/kapcsolat'
-      path: '/ro/kapcsolat'
-      fullPath: '/ro/kapcsolat'
-      preLoaderRoute: typeof RoKapcsolatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro/jelentkezes': {
-      id: '/ro/jelentkezes'
-      path: '/ro/jelentkezes'
-      fullPath: '/ro/jelentkezes'
-      preLoaderRoute: typeof RoJelentkezesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro/hirek': {
-      id: '/ro/hirek'
-      path: '/ro/hirek'
-      fullPath: '/ro/hirek'
-      preLoaderRoute: typeof RoHirekRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ro/gyik': {
-      id: '/ro/gyik'
-      path: '/ro/gyik'
-      fullPath: '/ro/gyik'
-      preLoaderRoute: typeof RoGyikRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/velemenyek-beerkezett': {
-      id: '/admin/velemenyek-beerkezett'
-      path: '/velemenyek-beerkezett'
-      fullPath: '/admin/velemenyek-beerkezett'
-      preLoaderRoute: typeof AdminVelemenyekBeerkezettRouteImport
+    '/admin/$page': {
+      id: '/admin/$page'
+      path: '/$page'
+      fullPath: '/admin/$page'
+      preLoaderRoute: typeof AdminPageRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/jelentkezesek': {
@@ -702,25 +632,95 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminJelentkezesekRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/$page': {
-      id: '/admin/$page'
-      path: '/$page'
-      fullPath: '/admin/$page'
-      preLoaderRoute: typeof AdminPageRouteImport
+    '/admin/velemenyek-beerkezett': {
+      id: '/admin/velemenyek-beerkezett'
+      path: '/velemenyek-beerkezett'
+      fullPath: '/admin/velemenyek-beerkezett'
+      preLoaderRoute: typeof AdminVelemenyekBeerkezettRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/.well-known/oauth-protected-resource': {
-      id: '/.well-known/oauth-protected-resource'
-      path: '/.well-known/oauth-protected-resource'
-      fullPath: '/.well-known/oauth-protected-resource'
-      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
+    '/ro/': {
+      id: '/ro/'
+      path: '/ro'
+      fullPath: '/ro/'
+      preLoaderRoute: typeof RoIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/.mcp/list-tools': {
-      id: '/.mcp/list-tools'
-      path: '/.mcp/list-tools'
-      fullPath: '/.mcp/list-tools'
-      preLoaderRoute: typeof Char91DotmcpChar93ListToolsRouteImport
+    '/ro/gyik': {
+      id: '/ro/gyik'
+      path: '/ro/gyik'
+      fullPath: '/ro/gyik'
+      preLoaderRoute: typeof RoGyikRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/hirek': {
+      id: '/ro/hirek'
+      path: '/ro/hirek'
+      fullPath: '/ro/hirek'
+      preLoaderRoute: typeof RoHirekRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/jelentkezes': {
+      id: '/ro/jelentkezes'
+      path: '/ro/jelentkezes'
+      fullPath: '/ro/jelentkezes'
+      preLoaderRoute: typeof RoJelentkezesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/kapcsolat': {
+      id: '/ro/kapcsolat'
+      path: '/ro/kapcsolat'
+      fullPath: '/ro/kapcsolat'
+      preLoaderRoute: typeof RoKapcsolatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/oktatok': {
+      id: '/ro/oktatok'
+      path: '/ro/oktatok'
+      fullPath: '/ro/oktatok'
+      preLoaderRoute: typeof RoOktatokRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/rolunk': {
+      id: '/ro/rolunk'
+      path: '/ro/rolunk'
+      fullPath: '/ro/rolunk'
+      preLoaderRoute: typeof RoRolunkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/sikereink': {
+      id: '/ro/sikereink'
+      path: '/ro/sikereink'
+      fullPath: '/ro/sikereink'
+      preLoaderRoute: typeof RoSikereinkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/szolgaltatasok': {
+      id: '/ro/szolgaltatasok'
+      path: '/ro/szolgaltatasok'
+      fullPath: '/ro/szolgaltatasok'
+      preLoaderRoute: typeof RoSzolgaltatasokRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/testepermis': {
+      id: '/ro/testepermis'
+      path: '/ro/testepermis'
+      fullPath: '/ro/testepermis'
+      preLoaderRoute: typeof RoTestepermisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/velemenyek': {
+      id: '/ro/velemenyek'
+      path: '/ro/velemenyek'
+      fullPath: '/ro/velemenyek'
+      preLoaderRoute: typeof RoVelemenyekRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ro/vizsgatippek': {
+      id: '/ro/vizsgatippek'
+      path: '/ro/vizsgatippek'
+      fullPath: '/ro/vizsgatippek'
+      preLoaderRoute: typeof RoVizsgatippekRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.mcp/invoke-tool/$tool': {
