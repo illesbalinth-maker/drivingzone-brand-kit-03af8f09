@@ -80,19 +80,19 @@ Keep private submission tables server-only. Add indexes only for verified thrott
 
 ## Acceptance tests and final report
 
-Use real browser interactions and database readback, not mocked success responses:
+Use real browser interactions and database readback, never mocked success:
 
-1. Submit an application, sign in as the owner, locate/open it, mark it read, and reload to verify persistence.
-2. Submit a review and verify that it appears pending in Received Reviews and remains absent publicly.
-3. Approve it and confirm public appearance; reject it and confirm disappearance in an already-open public page within the refresh interval.
-4. Edit and delete a review, verifying both admin and public results.
-5. Upload an image, preview it, replace a published image reference, save, and verify it on a separate public page and after refresh.
-6. Verify an in-use image cannot be deleted and an intentionally unreferenced test upload can be deleted.
-7. Exercise CRUD and hide/reorder controls for every editable content section in HU and RO; restore original published content afterward.
-8. Verify login, direct inbox access, refresh persistence, sign-out, missing-token denial, and non-admin denial. Confirm neither the function-permission error nor the session error persists.
+1. Submit an application, sign in as the owner, open it, mark it read, and reload to verify persistence.
+2. Submit a review; verify it is pending in Received Reviews and absent publicly.
+3. Approve it and confirm public appearance; reject it and confirm disappearance in an already-open page within the refresh interval.
+4. Edit/delete a review and verify admin and public results.
+5. Upload/preview an image, replace a published reference, save, and verify a separate public page after refresh.
+6. Refuse deletion of an in-use image; delete an intentionally unreferenced test upload.
+7. Exercise CRUD, hide/reorder, and saving for every existing editor in HU and RO; restore original published content afterward.
+8. Verify login, direct inbox access, refresh, sign-out, missing-token denial, and non-admin denial. Check both reported errors are resolved.
 9. Verify anonymous callers cannot list applications, pending reviews, or arbitrary private images.
-10. Re-run relevant security checks, incorporate deep-scan findings, and report each item as tested, failed, or blocked with evidence.
+10. Recheck security and fresh build results. Report each requested workflow as tested, failed, or blocked with evidence and any remaining action.
 
-Use clearly identified test submissions/uploads solely to exercise the real workflows. Preserve all pre-existing records and content; clean up only artifacts created by these tests through the tested admin controls. If owner sign-in cannot be obtained securely, report those checks as blocked rather than resetting the account or claiming success.
+Use clearly identified test submissions/uploads only to exercise real workflows. Preserve pre-existing records; clean up only test-created artifacts through the tested admin controls. If owner sign-in cannot be obtained securely, report blocked checks rather than reset the account or claim success.
 
-No fixes have been implemented in this planning phase. Implementation and end-to-end verification begin after approval of this plan.
+No fixes have been implemented in planning mode. Implementation and end-to-end verification begin after plan approval.
