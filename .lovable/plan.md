@@ -14,23 +14,23 @@ Restore permanent application storage, review moderation, image management, and 
 6. **Review editing and complete listing are incomplete.** Incoming reviews support approval, rejection, deletion, and homepage selection, but no edit action. Both inbox fetchers stop at 500 rows; public submitted reviews stop at 60. Status mutation inputs are not strictly validated at runtime, and rate-limit lookup errors are ignored.
 7. **Public content visibility does not consistently honor the editor's hide control.** Content lists expose `is_active`, but the reviewed rendering paths do not consistently filter hidden entries. The homepage also places existing testimonials ahead of newly approved reviews and truncates the result to three.
 8. **Session failure still needs reproduction.** The custom browser client persists and refreshes sessions, a global middleware attaches the token, and the server extracts it and verifies it with Auth before checking `ADMIN_EMAILS`. The available logs do not establish which step fails for the reported administrator. Do not replace this uncertainty with a guessed diagnosis.
-9. **Security checks need contextual review.** The quick scan flagged public reads on published content tables and broad media download access. Public published content is not inherently private. The linter's no-policy notices on submission tables match their intentional server-only access. A deeper code security scan has started; incorporate its results when available. The dev server also warns that server-function CSRF protection is absent.
+9. **Security review is underway.** The quick scan flags public content reads and broad media downloads; distinguish intentional public content from private exposure. Submission tables intentionally have no user policies. A deep scan is running. The dev server warns that server-function CSRF protection is absent.
 
 ## Implementation order
 
 ### 1. Reproduce and repair administrator sessions
 
 - Trace login → stored session → token attached to inbox/save requests → Auth verification → `ADMIN_EMAILS` authorization, using the existing owner account.
-- Record only safe diagnostics: which step failed, request status, and whether a token exists; never record credentials or tokens.
+- Log only safe failure-step and status diagnostics, never credentials or tokens.
 - Compare preview and published configuration without exposing values. Repair a stale managed credential binding only if the verification identifies it.
-- Make login, refresh, token renewal, and sign-out use one consistent browser session and token attachment path. Preserve `ADMIN_EMAILS` as the editor authorization rule.
+- Use one session and token attachment path for login, refresh, renewal, and sign-out. Preserve `ADMIN_EMAILS` authorization.
 - Distinguish an expired/missing session from an authenticated account without editor access. Offer sign-in again for an expired session while preserving unsaved edits where practical.
 - Protect every private server action, not just navigation. Add supported same-origin CSRF protection and safe error handling without masking the original failure.
 
 ### 2. Restore real CMS persistence safely
 
 - Add the missing `site_content` table through a new additive migration, with explicit grants and RLS: public website content may be read; edits remain restricted to server actions after verified owner authorization.
-- Before seeding, compare existing database content with the bilingual fallback, including images, settings, and lists. Build the initial document from existing real content, preserving current HU/RO copy and all references; report any conflicting values rather than overwriting them blindly.
+- Before seeding, reconcile existing database content with the bilingual fallback. Preserve real HU/RO copy, settings, lists, and image references; report conflicting values rather than overwrite them blindly.
 - Do not delete, replace, or rename the existing normalized content tables.
 - Validate the complete bilingual document on save. Ensure successful saves are acknowledged only after the database write succeeds, failed saves retain the draft, and read failures are visible to the administrator rather than silently appearing as saved content.
 
@@ -54,7 +54,7 @@ Restore permanent application storage, review moderation, image management, and 
 - Add editing for submitted name, age/note, review text, and rating alongside approval, rejection, homepage selection, and deletion.
 - Strictly validate all edits, identifiers, statuses, and ratings. Approved-only public fetches must exclude email, submitter identifiers, and private moderation fields.
 - Paginate the received-review inbox instead of silently omitting old reviews.
-- Refresh the moderation list and public review queries after changes. Refetch active public review pages on focus and at a bounded interval of approximately 15 seconds, so approval, rejection, edits, and deletion propagate without a manual reload or exposing private submission rows.
+- Refresh moderation/public queries after changes. Refetch active public review pages on focus and approximately every 15 seconds so changes propagate without manual reloads or exposing private rows.
 - Keep the three-card homepage layout, but ensure a newly selected approved homepage review is not permanently displaced by existing testimonials. Preserve existing owner-curated testimonials.
 
 ### 6. Complete image management
