@@ -6,15 +6,15 @@ Restore permanent application storage, review moderation, image management, and 
 
 ## Findings verified in this audit
 
-1. **The CMS storage table is missing.** The running code reads and saves `public.site_content`, but the live database has no such table. Public reads silently fall back to the built-in bilingual content; admin saves cannot persist to that table. The separate existing content tables contain real content and must remain intact.
-2. **Image policies call a function that authenticated users cannot execute.** `is_admin()` has execution permission only for the database owner and service role, while the media management policy and existing content-table policies call it as authenticated users. This explains the database permission failure on those paths. It does not, by itself, explain the separate application-session error.
-3. **Uploaded image URLs conflict with bucket privacy.** The `media` bucket is private and contains 12 objects. The image helpers generate public URLs rather than authorized image access. There is also a download policy allowing every authenticated account to read this bucket.
-4. **The existing owner account is correctly identified.** `illesbalinth@gmail.com` is confirmed, has an admin role, and is included in the current server-side `ADMIN_EMAILS` allowlist. Do not recreate the account or grant ownership to another account.
-5. **Application and review tables exist, but both currently contain zero rows in this connected database.** Both have RLS enabled and no public/user policies; the application deliberately uses authenticated server handlers and a privileged server client. That isolation is appropriate and is not a reason to expose submissions. This audit cannot establish where earlier submissions went or whether they reached another environment.
-6. **Review editing and complete listing are incomplete.** Incoming reviews support approval, rejection, deletion, and homepage selection, but no edit action. Both inbox fetchers stop at 500 rows; public submitted reviews stop at 60. Status mutation inputs are not strictly validated at runtime, and rate-limit lookup errors are ignored.
-7. **Public content visibility does not consistently honor the editor's hide control.** Content lists expose `is_active`, but the reviewed rendering paths do not consistently filter hidden entries. The homepage also places existing testimonials ahead of newly approved reviews and truncates the result to three.
-8. **Session failure still needs reproduction.** The custom browser client persists and refreshes sessions, a global middleware attaches the token, and the server extracts it and verifies it with Auth before checking `ADMIN_EMAILS`. The available logs do not establish which step fails for the reported administrator. Do not replace this uncertainty with a guessed diagnosis.
-9. **Security review is underway.** The quick scan flags public content reads and broad media downloads; distinguish intentional public content from private exposure. Submission tables intentionally have no user policies. A deep scan is running. The dev server warns that server-function CSRF protection is absent.
+- **Missing CMS table:** code reads/saves `site_content`, but the live database has no such table. Public reads silently use bilingual fallback; saves cannot persist there. Existing separate content tables contain real content and must remain intact.
+- **Blocked permissions:** `is_admin()` is executable only by the database owner/service role, but authenticated media and content policies call it. This explains those permission failures, not necessarily the separate session error.
+- **Private bucket/public URLs mismatch:** `media` is private with 12 objects; helpers generate public URLs. A download policy also permits every authenticated account to read media.
+- **Existing owner verified:** `illesbalinth@gmail.com` is confirmed, has an admin role, and is in `ADMIN_EMAILS`. Do not recreate it or grant another account ownership.
+- **Submission tables exist and are empty:** applications and submitted reviews both have zero rows in this connected database. RLS is enabled with no user policies, matching intentional server-only access. Earlier submissions cannot be located from this evidence.
+- **Incomplete management:** received reviews lack editing; inboxes truncate at 500 rows and public submitted reviews at 60. Mutation statuses lack strict runtime validation, and throttle lookup errors are ignored.
+- **Visibility gaps:** public lists do not consistently honor `is_active`; the three-card homepage can displace approved reviews behind existing testimonials.
+- **Session cause unconfirmed:** the client persists/refreshes sessions, global middleware attaches tokens, and server verification checks Auth then `ADMIN_EMAILS`. Available logs do not establish the failing step; reproduce it first.
+- **Security:** quick checks flag public content reads and broad media access. Public content reads and server-only submission isolation require contextual judgment. A deep scan is running. The dev server warns that server-function CSRF protection is absent.
 
 ## Implementation order
 
@@ -68,18 +68,15 @@ Restore permanent application storage, review moderation, image management, and 
 ### 7. Audit all existing content editors and public pages
 
 - Exercise create/read/edit/delete/reorder/hide/save for slides, services, instructors, cars, gallery, testimonials, FAQ, tips, news, navigation, and social links.
-- Verify page metadata, text settings, links, and both language versions save and render correctly. Keep fixed pages fixed rather than adding an unrelated page builder.
+- Verify metadata, settings, links, and HU/RO saving/rendering. Do not add an unrelated page builder.
 - Apply visibility rules consistently across all public consumers, while leaving hidden items available to the administrator.
 - Check internal navigation, TestePermis links, live draft preview, and image changes for regressions without changing the visual layout.
 
 ## Technical details
 
-- Use the existing TanStack Start server-function structure for application, moderation, and CMS actions. Browser code never imports privileged server clients.
-- Apply schema/function/policy changes through Lovable Cloud migrations; use Storage tools for bucket settings. No manual dashboard SQL should be necessary. Include the exact applied SQL in the final report if requested or if an actual manual step remains.
-- Keep application and pending-review tables server-only; do not add public read/insert policies as a workaround.
-- Add indexes for submission throttling and inbox pagination where the verified queries require them. Do not add profiles or unrelated schema.
-- Keep durable content and submissions in Lovable Cloud. Browser session storage is only for authentication, not application data.
-- Add focused automated tests for authorization, invalid input, pending-by-default reviews, approved-only public projection, hide rules, and protected image access/deletion. Run those tests and check the fresh platform build result.
+Use existing TanStack Start server functions; keep privileged clients server-only. Apply additive table/function/policy changes through Lovable Cloud migrations and bucket settings through Storage tools. No manual dashboard SQL should be necessary; provide exact applied SQL if a manual step remains or it is requested.
+
+Keep private submission tables server-only. Add indexes only for verified throttle/pagination queries; no profiles or unrelated schema. Durable content stays in Cloud, not browser storage. Add focused tests for authorization, input validation, pending-by-default reviews, approved-only public results, hide rules, and protected image access/deletion. Run tests and check the fresh platform build result.
 
 ## Acceptance tests and final report
 
